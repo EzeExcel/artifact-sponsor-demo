@@ -120,20 +120,32 @@
       transform: translateY(-1px);
     }
 
-    .hero {
-      background:
-        radial-gradient(circle at 85% 15%, rgba(31,151,112,.16), transparent 30%),
-        linear-gradient(135deg, #f4faf6 0%, #fff 65%);
-      padding: 92px 0 88px;
-      overflow: hidden;
-    }
+   .hero {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(8,122,80,.22), transparent 30%),
+    linear-gradient(135deg, #06452f 0%, #080d0a 100%);
+  color: #ffffff;
+  padding: 92px 0 88px;
+  overflow: hidden;
+  animation: artifactSlideIn 0.9s ease-out both;
+}
 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.12fr .88fr;
-      align-items: center;
-      gap: 65px;
-    }
+@keyframes artifactSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-45px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero {
+    animation: none;
+  }
+}
 
     .eyebrow {
       display: inline-flex;
