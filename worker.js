@@ -86,12 +86,37 @@ return json({answer:String(answer).trim() || "I could not generate a response. P
 };
 async function toDataUrl(file){const b=new Uint8Array(await file.arrayBuffer());let binary="";for(let i=0;i<b.length;i+=0x8000)binary+=String.fromCharCode(...b.subarray(i,i+0x8000));return "data:"+file.type+";base64,"+btoa(binary)}
 async function pubmedSearch(q){
- if(!q.trim())return [];
- const searchUrl="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmode=json&retmax=5&sort=relevance&term="+encodeURIComponent(q+"[Title/Abstract]");
- const sr=await fetch(searchUrl,{headers:{"User-Agent":"ArtifactDemo/0.1"}});
- if(!sr.ok)throw new Error("PubMed search is temporarily unavailable");
- const ids=(await sr.json()).esearchresult?.idlist||[];if(!ids.length)return [];
- const sumUrl="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&retmode=json&id="+ids.join(",");
- const data=await (await fetch(sumUrl)).json();
- return ids.map(id=>{const x=data.result?.[id]||{};return {title:x.title||"Untitled record",journal:x.fulljournalname||x.source||"PubMed",year:String(x.pubdate||"").slice(0,4),url:"https://pubmed.ncbi.nlm.nih.gov/"+id+"/"}})
+ async function pubmedSearch(q){
+  if(!q.trim()) return [];
+
+  const searchTerms = q.trim().split(/\s+/).filter(Boolean);
+  const term = searchTerms
+    .map(word => word + "[Title/Abstract]")
+    .join(" OR ");
+
+  const searchUrl = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmode=json&retmax=5&sort=relevance&term=" + encodeURIComponent("(" + term + ")");
+
+  const sr = await fetch(searchUrl);
+  if(!sr.ok) throw new Error("PubMed search is temporarily unavailable");
+
+  const ids = (await sr.json()).esearchresult?.idlist || [];
+  if(!ids.length) return [];
+
+  const sumUrl = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&retmode=json&id=" + ids.join(",");
+  const response = await fetch(sumUrl);
+
+  if(!response.ok) throw new Error("PubMed records could not be retrieved");
+
+  const data = await response.json();
+
+  return ids.map(id => {
+    const x = data.result?.[id] || {};
+    return {
+      title: x.title || "Untitled record",
+      journal: x.fulljournalname || x.source || "PubMed",
+      year: String(x.pubdate || "").slice(0,4),
+      url: "https://pubmed.ncbi.nlm.nih.gov/" + id + "/"
+    };
+  });
+ }
 }
