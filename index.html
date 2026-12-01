@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#073b32"><title>Artifact — Truth in Health</title>
+<style>
+:root{--green:#075c49;--navy:#102b35;--ink:#182a2c;--muted:#617276;--line:#dce7e2;--bg:#f5f8f6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(120deg,#062f2a,#105c49);color:white;padding:28px 20px 48px}
+nav,main{max-width:850px;margin:auto}nav{font-weight:750;letter-spacing:.04em}nav span{color:#b7e2cf}
+header h1{font-size:clamp(2rem,7vw,3.3rem);line-height:1.08;max-width:650px;margin:32px 0 12px}header p{max-width:600px;color:#d9eee6;margin:0}
+main{padding:24px 16px 60px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;margin:-18px auto 22px;box-shadow:0 10px 35px #173e2b0c}
+.panel h2{margin:0 0 6px;color:var(--navy)}.muted{color:var(--muted);font-size:.93rem}.field{margin:18px 0}
+label{font-weight:650;display:block;margin-bottom:7px}textarea,input[type=file]{width:100%;font:inherit}
+textarea{min-height:105px;border:1px solid #cbd9d2;border-radius:12px;padding:12px}
+input[type=file]{padding:12px;border:1px dashed #aabeb4;border-radius:12px;background:#f9fbfa}
+button{border:0;border-radius:12px;padding:13px 18px;font:inherit;font-weight:700;background:var(--green);color:white;cursor:pointer}
+button.secondary{background:#e8f1ed;color:var(--green)}button:disabled{opacity:.5}
+.actions{display:flex;gap:10px;flex-wrap:wrap}.preview{max-width:100%;max-height:230px;border-radius:12px;margin-top:10px}
+.result{white-space:pre-wrap;border-top:1px solid var(--line);margin-top:20px;padding-top:18px}
+.source{display:block;padding:12px;border:1px solid var(--line);border-radius:12px;margin:9px 0;color:var(--green);text-decoration:none}
+.alert{background:#fff7e8;border:1px solid #f0d6a8;padding:13px;border-radius:12px;color:#6d4b13;font-size:.9rem}
+footer{max-width:850px;margin:auto;padding:0 16px 36px;color:var(--muted);font-size:.85rem}
+</style></head>
+<body>
+<header><nav>ARTIFACT <span>●</span></nav><h1>When health gets noisy, find the signal.</h1><p>Evidence-led health information to help you understand concerns and find appropriate care. Not a substitute for a qualified health professional.</p></header>
+<main><section class="panel"><h2>Share a health concern</h2><p class="muted">Describe your concern using text, a voice note, or both. A photo is optional—attach one only when it helps show something visible, such as a rash, wound, swelling, or skin change.</p>
+<form id="form">
+<div class="field"><label for="description">1. Describe what is happening</label><textarea id="description" placeholder="For example: I have had a headache since this morning. It is mainly on the right side, feels moderate, and gets worse when I bend down."></textarea></div>
+<div class="field"><label for="audio">2. Voice note (optional)</label><input id="audio" type="file" accept="audio/*"><p class="muted">Upload an audio recording, or record one below. Microphone recording requires HTTPS and browser permission.</p><div class="actions"><button type="button" class="secondary" id="record">Start recording</button><button type="button" class="secondary" id="stop" disabled>Stop recording</button></div><audio id="audioPreview" controls hidden style="width:100%;margin-top:10px"></audio></div>
+<div class="field"><label for="photo">3. Optional picture</label><input id="photo" type="file" accept="image/*" capture="environment"><p class="muted">You do not need a photo for symptoms such as headache, fever, dizziness, or stomach pain.</p><img id="photoPreview" class="preview" hidden alt="Selected image preview"></div>
+<div class="alert">For emergencies such as severe difficulty breathing, chest pain, unconsciousness, severe bleeding, or signs of stroke, seek emergency medical care immediately. Do not wait for an online response.</div>
+<div class="field"><label><input id="consent" type="checkbox" required> I understand this demo sends my submitted text, voice note and/or optional image to its configured processing services. I will not submit identifying or sensitive patient information.</label></div>
+<div class="actions"><button id="submit" type="submit">Review health information</button><button class="secondary" type="reset">Clear</button></div>
+</form><div id="status" class="muted" role="status" aria-live="polite"></div><div id="result" class="result" hidden></div></section></main>
+<footer>Artifact is an early demonstration. AI output may be incomplete or incorrect and is not a diagnosis or treatment plan. PubMed records are research publications, not necessarily clinical guidelines. Always consult a qualified healthcare professional.</footer>
+<script>
+const $=id=>document.getElementById(id);let recorder,parts=[],recordedBlob;
+$('photo').addEventListener('change',()=>{const f=$('photo').files[0];if(!f){$('photoPreview').hidden=true;return}$('photoPreview').src=URL.createObjectURL(f);$('photoPreview').hidden=false});
+$('record').onclick=async()=>{try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});parts=[];recorder=new MediaRecorder(stream);recorder.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};recorder.onstop=()=>{recordedBlob=new Blob(parts,{type:recorder.mimeType||'audio/webm'});$('audioPreview').src=URL.createObjectURL(recordedBlob);$('audioPreview').hidden=false;stream.getTracks().forEach(t=>t.stop())};recorder.start();$('record').disabled=true;$('stop').disabled=false;$('status').textContent='Recording…'}catch(e){$('status').textContent='Microphone unavailable: '+e.message+'. You can upload an audio file instead.'}};
+$('stop').onclick=()=>{if(recorder&&recorder.state!=='inactive'){recorder.stop();$('record').disabled=false;$('stop').disabled=true}};
+$('audio').onchange=()=>{const f=$('audio').files[0];if(f){recordedBlob=null;$('audioPreview').src=URL.createObjectURL(f);$('audioPreview').hidden=false}};
+$('form').onsubmit=async e=>{e.preventDefault();const photo=$('photo').files[0],txt=$('description').value.trim(),audio=$('audio').files[0]||recordedBlob;if(!txt&&!audio){$('status').textContent='Please describe your concern using text or a voice note. A photo is optional.';return}
+const fd=new FormData();if(photo)fd.append('image',photo);if(txt)fd.append('text',txt);if(audio)fd.append('audio',audio,'voice-note');
+$('submit').disabled=true;$('status').textContent='Processing submission and retrieving research evidence…';$('result').hidden=true;$('result').textContent='';
+try{const r=await fetch('/api/analyze',{method:'POST',body:fd});const data=await r.json();if(!r.ok)throw new Error(data.error||'Request failed');$('result').hidden=false;$('result').textContent=data.answer||'No response returned.';if(data.sources?.length){const h=document.createElement('h3');h.textContent='Retrieved PubMed research records';$('result').append(h);data.sources.forEach(s=>{const a=document.createElement('a');a.className='source';a.href=s.url;a.target='_blank';a.rel='noopener';a.textContent=s.title+' — '+(s.journal||'PubMed')+' ('+(s.year||'date unavailable')+')';$('result').append(a)})}if(!data.sources?.length){const p=document.createElement('p');p.textContent='No PubMed records were retrieved for this search. The response should not be treated as evidence-backed.';$('result').append(p)}}catch(err){$('status').textContent='Unable to process: '+err.message+'. Confirm that the Cloudflare Worker is deployed and AI is enabled.'}finally{$('submit').disabled=false}};
+$('form').onreset=()=>{recordedBlob=null;$('photoPreview').hidden=true;$('audioPreview').hidden=true;$('status').textContent='';$('result').hidden=true};
+</script></body></html>
