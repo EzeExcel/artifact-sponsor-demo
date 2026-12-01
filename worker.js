@@ -86,7 +86,7 @@ return json({answer:String(answer).trim() || "I could not generate a response. P
 };
 async function toDataUrl(file){const b=new Uint8Array(await file.arrayBuffer());let binary="";for(let i=0;i<b.length;i+=0x8000)binary+=String.fromCharCode(...b.subarray(i,i+0x8000));return "data:"+file.type+";base64,"+btoa(binary)}
  async function pubmedSearch(q){
-
+if(!q.trim()) return [];
   const searchTerms = q.trim().split(/\s+/).filter(Boolean);
   const term = searchTerms
     .map(word => word + "[Title/Abstract]")
@@ -117,4 +117,3 @@ async function toDataUrl(file){const b=new Uint8Array(await file.arrayBuffer());
     };
   });
  }
-}
