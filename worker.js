@@ -36,10 +36,14 @@ export default {
       });
       visualText = String(visual.response||visual.description||JSON.stringify(visual)).slice(0,2500);
     }
-    const queryText = [description, visualText].filter(Boolean).join(" ");
-    const query = queryText.replace(/[^a-zA-Z0-9 ]/g," ").split(/\s+/).filter(w=>w.length>3).slice(0,10).join(" ");
-    const sources = await pubmedSearch(query);
-    const evidence = sources.map((s,i)=>({n:i+1,title:s.title,journal:s.journal,year:s.year,url:s.url}));
+    
+const queryText = description || visualText;
+const stopWords = new Set(["since","from","with","have","been","that","this","when","what","your","into","about","there","their","then","also","very","just","does","down","after","before","today","morning"]);
+const terms = [...new Set(queryText.toLowerCase().replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(w=>w.length>3&&!stopWords.has(w)))].slice(0,4);
+const query = terms.join(" ");
+const sources = await pubmedSearch(query);
+const evidence = sources.map((s,i)=>({n:i+1,title:s.title,journal:s.journal,year:s.year,url:s.url}));
+
     
 const prompt = `You are Artifact, a careful and friendly health information assistant.
 
