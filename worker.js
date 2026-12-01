@@ -10,29 +10,37 @@ export default {
    if (!env.AI) return json({error:"Workers AI binding is not configured."},503);
    try {
     const form = await request.formData();
-    const image = form.get("image"), userText = String(form.get("text")||"").slice(0,4000), audio = form.get("audio");
-    if (!(image instanceof File) || !image.type.startsWith("image/")) return json({error:"A valid image is required."},400);
-    if (!userText && !(audio instanceof File)) return json({error:"Add text or a voice note alongside the picture."},400);
-    if (image.size > 5*1024*1024) return json({error:"Image must be 5 MB or smaller."},413);
+    const image = form.get("image");
+    const userText = String(form.get("text")||"").trim().slice(0,4000);
+    const audio = form.get("audio");
+    const hasImage = image instanceof File && image.size > 0;
+    const hasAudio = audio instanceof File && audio.size > 0;
+    if (!userText && !hasAudio) return json({error:"Describe your concern using text or a voice note. A photo is optional."},400);
+    if (hasImage && !image.type.startsWith("image/")) return json({error:"The attached file must be an image."},400);
+    if (hasImage && image.size > 5*1024*1024) return json({error:"Image must be 5 MB or smaller. You can also submit without a photo."},413);
+    if (hasAudio && audio.size > 10*1024*1024) return json({error:"Audio must be 10 MB or smaller. You can also type your description."},413);
     let transcript = "";
-    if (audio instanceof File) {
-      if (audio.size > 10*1024*1024) return json({error:"Audio must be 10 MB or smaller."},413);
+    if (hasAudio) {
       const bytes = [...new Uint8Array(await audio.arrayBuffer())];
       const speech = await env.AI.run(WHISPER_MODEL,{audio:bytes});
       transcript = String(speech.text||"").slice(0,4000);
     }
-    const description = [userText, transcript ? "Voice note transcript: "+transcript : ""].filter(Boolean).join("\\n");
-    const visual = await env.AI.run(VISION_MODEL,{
-      messages:[{role:"user",content:[
-       {type:"text",text:"Describe only visible, non-diagnostic features of this image. Do not identify a disease or infer a diagnosis. Return a concise description useful for a clinician."},
-       {type:"image",image:await toDataUrl(image)}
-      ]}]
-    });
-    const visualText = String(visual.response||visual.description||JSON.stringify(visual)).slice(0,2500);
-    const query = (description+" "+visualText).replace(/[^a-zA-Z0-9 ]/g," ").split(/\\s+/).filter(w=>w.length>3).slice(0,10).join(" ");
+    const description = [userText, transcript ? "Voice note transcript: "+transcript : ""].filter(Boolean).join("\n");
+    let visualText = "";
+    if (hasImage) {
+      const visual = await env.AI.run(VISION_MODEL,{
+        messages:[{role:"user",content:[
+         {type:"text",text:"Describe only visible, non-diagnostic features of this image. Do not identify a disease or infer a diagnosis. Return a concise description useful for a clinician."},
+         {type:"image",image:await toDataUrl(image)}
+        ]}]
+      });
+      visualText = String(visual.response||visual.description||JSON.stringify(visual)).slice(0,2500);
+    }
+    const queryText = [description, visualText].filter(Boolean).join(" ");
+    const query = queryText.replace(/[^a-zA-Z0-9 ]/g," ").split(/\s+/).filter(w=>w.length>3).slice(0,10).join(" ");
     const sources = await pubmedSearch(query);
     const evidence = sources.map((s,i)=>({n:i+1,title:s.title,journal:s.journal,year:s.year,url:s.url}));
-    const prompt = "You are Artifact, an evidence-aware health information assistant. This is not a diagnosis. Clearly separate user-reported details, visible image observations, and published research. Do not claim PubMed papers are official clinical guidelines. If evidence is weak or irrelevant, say so. Do not invent citations, medicines, doses, or treatment instructions. Give safe general next steps, red flags requiring urgent assessment, and advise consultation with a licensed clinician.\\nUser description/transcript: "+description+"\\nNon-diagnostic image observations: "+visualText+"\\nRetrieved PubMed records (cite only these by [n]): "+JSON.stringify(evidence)+"\\nWrite a clear, cautious response.";
+    const prompt = "You are Artifact, an evidence-aware health information assistant. This is not a diagnosis. Clearly separate user-reported details, any visible image observations, and published research. If no image was supplied, do not mention image observations. Do not claim PubMed papers are official clinical guidelines. If evidence is weak or irrelevant, say so. Do not invent citations, medicines, doses, or treatment instructions. Ask concise follow-up questions when important details are missing. Give safe general next steps, red flags requiring urgent assessment, and advise consultation with a licensed clinician.\nUser description/transcript: "+description+"\nNon-diagnostic image observations: "+(visualText||"No image supplied.")+"\nRetrieved PubMed records (cite only these by [n]): "+JSON.stringify(evidence)+"\nWrite a clear, cautious response.";
     const generated = await env.AI.run(TEXT_MODEL,{messages:[{role:"user",content:prompt}],max_tokens:700,temperature:0.2});
     return json({answer:String(generated.response||"Evidence-based response unavailable. Please consult a clinician."),sources,notice:"AI-generated information is not a diagnosis. PubMed records are research publications, not necessarily clinical guidelines."});
    } catch(e) { return json({error:"Processing failed: "+String(e.message||e).slice(0,300)},502); }
