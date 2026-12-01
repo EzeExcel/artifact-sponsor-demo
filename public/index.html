@@ -1,403 +1,1322 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#073b32">
-<title>Artifact — Truth in Health</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#073b32">
+  <meta name="description" content="Artifact helps you make sense of health concerns with clear explanations and links to medical research.">
+  <title>Artifact — Truth in Health. Confidence in Every Decision.</title>
 
-<style>
-:root {
-  --green: #075c49;
-  --deep: #062f2a;
-  --navy: #102b35;
-  --ink: #182a2c;
-  --muted: #71817d;
-  --line: #e2ebe6;
-  --bg: #f4f8f5;
-  --white: #ffffff;
-}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-* {
-  box-sizing: border-box;
-}
+  <style>
+    :root {
+      --green: #08745d;
+      --green-dark: #073b32;
+      --green-light: #e8f5ef;
+      --navy: #102d36;
+      --ink: #172b32;
+      --muted: #64757a;
+      --line: #e4ece8;
+      --white: #ffffff;
+      --soft: #f6faf7;
+      --red: #b42318;
+      --shadow: 0 18px 55px rgba(14, 54, 43, .09);
+      --radius: 22px;
+    }
 
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font: 16px/1.6 Inter, system-ui, sans-serif;
-}
+    * { box-sizing: border-box; }
 
-header {
-  background: linear-gradient(135deg, #062f2a, #075c49 65%, #14745a);
-  color: white;
-  padding: 25px 22px 85px;
-}
+    html { scroll-behavior: smooth; }
 
-nav, main, footer {
-  max-width: 920px;
-  margin: auto;
-}
+    body {
+      margin: 0;
+      font-family: "DM Sans", sans-serif;
+      color: var(--ink);
+      background: #fff;
+      line-height: 1.65;
+    }
 
-nav {
-  font-size: 1rem;
-  font-weight: 800;
-  letter-spacing: .13em;
-}
+    button, input, textarea { font: inherit; }
 
-nav span {
-  color: #a8e3c5;
-}
+    button { cursor: pointer; }
 
-header h1 {
-  font-size: clamp(2.2rem, 7vw, 3.8rem);
-  line-height: 1.08;
-  max-width: 700px;
-  margin: 65px 0 18px;
-  letter-spacing: -.045em;
-}
+    a { color: inherit; text-decoration: none; }
 
-header p {
-  max-width: 570px;
-  color: #d9eee6;
-  font-size: 1.04rem;
-}
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin: auto;
+    }
 
-main {
-  padding: 0 17px 65px;
-  margin-top: -43px;
-}
+    .navbar {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.96);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+    }
 
-.panel {
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  padding: clamp(22px, 5vw, 38px);
-  margin: 0 auto 25px;
-  box-shadow: 0 18px 55px rgba(14, 48, 37, .08);
-}
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: min(1120px, calc(100% - 40px));
+      margin: auto;
+    }
 
-.panel h2 {
-  color: var(--navy);
-  font-size: 1.65rem;
-  letter-spacing: -.03em;
-  margin: 0 0 8px;
-}
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-family: "Manrope", sans-serif;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      color: var(--green-dark);
+    }
 
-.muted {
-  color: var(--muted);
-  font-size: .94rem;
-}
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: var(--green);
+      font-size: 21px;
+      font-weight: 800;
+    }
 
-.field {
-  margin: 25px 0;
-}
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #53666a;
+    }
 
-label {
-  font-weight: 700;
-  display: block;
-  margin-bottom: 9px;
-  color: var(--navy);
-}
+    .nav-links a:hover { color: var(--green); }
 
-textarea, input[type=file] {
-  width: 100%;
-  font: inherit;
-}
+    .nav-cta, .primary-btn {
+      background: var(--green);
+      color: white;
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 19px;
+      font-weight: 700;
+      transition: .2s ease;
+    }
 
-textarea {
-  min-height: 135px;
-  border: 1px solid #d5e2db;
-  border-radius: 15px;
-  padding: 15px;
-  background: #fbfdfb;
-  outline: none;
-  resize: vertical;
-}
+    .nav-cta:hover, .primary-btn:hover {
+      background: var(--green-dark);
+      transform: translateY(-1px);
+    }
 
-textarea:focus {
-  border-color: var(--green);
-  box-shadow: 0 0 0 3px #075c4915;
-}
+    .hero {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(31,151,112,.16), transparent 30%),
+        linear-gradient(135deg, #f4faf6 0%, #fff 65%);
+      padding: 92px 0 88px;
+      overflow: hidden;
+    }
 
-input[type=file] {
-  padding: 15px;
-  border: 1px dashed #a9c3b5;
-  border-radius: 15px;
-  background: #f8fbf9;
-}
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr .88fr;
+      align-items: center;
+      gap: 65px;
+    }
 
-button {
-  border: 0;
-  border-radius: 13px;
-  padding: 14px 21px;
-  font: inherit;
-  font-weight: 750;
-  background: var(--green);
-  color: white;
-  cursor: pointer;
-  transition: transform .2s, background .2s;
-}
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--green);
+      background: var(--green-light);
+      border-radius: 30px;
+      padding: 7px 13px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+    }
 
-button:hover {
-  background: var(--deep);
-  transform: translateY(-1px);
-}
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #13a477;
+    }
 
-button.secondary {
-  background: #eaf3ee;
-  color: var(--green);
-}
+    h1, h2, h3 {
+      font-family: "Manrope", sans-serif;
+      line-height: 1.17;
+      letter-spacing: -1.3px;
+    }
 
-button:disabled {
-  opacity: .5;
-  cursor: not-allowed;
-  transform: none;
-}
+    h1 {
+      font-size: clamp(42px, 5.4vw, 66px);
+      margin: 23px 0 20px;
+      color: var(--green-dark);
+      max-width: 650px;
+    }
 
-.actions {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-}
+    .hero-copy {
+      color: var(--muted);
+      font-size: 17px;
+      max-width: 530px;
+      line-height: 1.8;
+    }
 
-.preview {
-  max-width: 100%;
-  max-height: 230px;
-  border-radius: 15px;
-  margin-top: 12px;
-}
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
 
-.result {
-  white-space: pre-wrap;
-  border-top: 1px solid var(--line);
-  margin-top: 27px;
-  padding-top: 23px;
-  line-height: 1.75;
-}
+    .hero-actions .primary-btn {
+      padding: 15px 23px;
+      font-size: 14px;
+    }
 
-.source {
-  display: block;
-  padding: 15px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  margin: 11px 0;
-  color: var(--green);
-  text-decoration: none;
-  background: #fbfdfb;
-}
+    .text-link {
+      color: var(--green-dark);
+      font-weight: 700;
+      font-size: 14px;
+    }
 
-.source:hover {
-  border-color: var(--green);
-}
+    .hero-note {
+      margin-top: 25px;
+      color: #71817f;
+      font-size: 12px;
+    }
 
-.alert {
-  background: #fff8ed;
-  border: 1px solid #f1dfbd;
-  padding: 16px;
-  border-radius: 15px;
-  color: #77551f;
-  font-size: .92rem;
-}
+    .hero-visual {
+      min-height: 360px;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
 
-footer {
-  padding: 0 20px 40px;
-  color: var(--muted);
-  font-size: .85rem;
-}
+    .visual-card {
+      width: min(100%, 390px);
+      background: white;
+      border: 1px solid #e8efea;
+      border-radius: 25px;
+      box-shadow: var(--shadow);
+      padding: 27px;
+      position: relative;
+      z-index: 2;
+    }
 
-@media (max-width: 600px) {
-  header {
-    padding: 23px 20px 75px;
-  }
+    .visual-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
 
-  header h1 {
-    margin-top: 48px;
-  }
+    .visual-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+    }
 
-  .panel {
-    border-radius: 19px;
-  }
+    .verified {
+      background: #e8f6ef;
+      color: #08745d;
+      border-radius: 20px;
+      padding: 5px 9px;
+      font-size: 10px;
+      font-weight: 800;
+    }
 
-  .actions button {
-    flex: 1 1 auto;
-  }
-}
-</style>
+    .visual-question {
+      font-family: "Manrope", sans-serif;
+      font-weight: 800;
+      font-size: 22px;
+      color: var(--navy);
+      line-height: 1.35;
+    }
+
+    .visual-answer {
+      margin-top: 13px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .visual-line {
+      height: 1px;
+      background: var(--line);
+      margin: 22px 0;
+    }
+
+    .visual-source {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .source-icon {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--green-light);
+      color: var(--green);
+      font-weight: 800;
+    }
+
+    .floating-tag {
+      position: absolute;
+      z-index: 3;
+      background: white;
+      padding: 12px 16px;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      border-radius: 13px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--green-dark);
+    }
+
+    .tag-one { top: 25px; right: 0; }
+    .tag-two { bottom: 22px; left: -10px; }
+
+    .trust-strip {
+      border-bottom: 1px solid var(--line);
+      border-top: 1px solid var(--line);
+      padding: 22px 0;
+      background: white;
+    }
+
+    .trust-items {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .trust-item {
+      color: #60716e;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .check {
+      color: var(--green);
+      font-weight: 900;
+      font-size: 16px;
+    }
+
+    section { padding: 86px 0; }
+
+    .section-heading {
+      max-width: 650px;
+      margin-bottom: 38px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(30px, 4vw, 43px);
+      color: var(--green-dark);
+      margin: 14px 0;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .checker-section { background: var(--soft); }
+
+    .checker-layout {
+      display: grid;
+      grid-template-columns: .72fr 1.28fr;
+      gap: 45px;
+      align-items: start;
+    }
+
+    .checker-intro {
+      position: sticky;
+      top: 110px;
+    }
+
+    .checker-intro h2 {
+      font-size: 37px;
+      color: var(--green-dark);
+      margin: 15px 0;
+    }
+
+    .checker-intro p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .privacy-note {
+      margin-top: 24px;
+      background: white;
+      border: 1px solid var(--line);
+      padding: 17px;
+      border-radius: 14px;
+      color: #60716e;
+      font-size: 12px;
+    }
+
+    .privacy-note strong {
+      display: block;
+      color: var(--green-dark);
+      margin-bottom: 5px;
+    }
+
+    .form-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 30px;
+    }
+
+    .form-card h3 {
+      font-size: 22px;
+      color: var(--navy);
+      margin: 0 0 7px;
+      letter-spacing: -.5px;
+    }
+
+    .form-subtitle {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 24px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 9px;
+    }
+
+    .field-help {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: -4px;
+      margin-bottom: 10px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 145px;
+      resize: vertical;
+      padding: 15px;
+      border: 1px solid #dce7e1;
+      border-radius: 12px;
+      outline: none;
+      color: var(--ink);
+      background: #fff;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    textarea:focus, input:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(8,116,93,.09);
+    }
+
+    textarea::placeholder { color: #9aa9a4; }
+
+    .form-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #93a19c;
+      font-size: 11px;
+      margin: 20px 0;
+    }
+
+    .form-divider:before, .form-divider:after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: var(--line);
+    }
+
+    .upload-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+    }
+
+    .upload-box {
+      border: 1px dashed #cbdcd2;
+      background: #fbfdfb;
+      border-radius: 13px;
+      padding: 17px;
+      min-height: 130px;
+    }
+
+    .upload-icon {
+      width: 35px;
+      height: 35px;
+      border-radius: 10px;
+      background: var(--green-light);
+      color: var(--green);
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      margin-bottom: 10px;
+    }
+
+    .upload-box strong {
+      display: block;
+      color: var(--navy);
+      font-size: 12px;
+    }
+
+    .upload-box p {
+      color: var(--muted);
+      font-size: 10px;
+      margin: 5px 0 12px;
+    }
+
+    .file-btn {
+      display: inline-block;
+      background: white;
+      color: var(--green-dark);
+      border: 1px solid #dce7e1;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .file-btn:hover { border-color: var(--green); }
+
+    input[type="file"] { display: none; }
+
+    .record-controls {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .small-btn {
+      border: 1px solid #dce7e1;
+      background: white;
+      border-radius: 8px;
+      padding: 7px 10px;
+      color: var(--green-dark);
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .small-btn.recording {
+      color: var(--red);
+      border-color: #f1c8c4;
+      background: #fff7f6;
+    }
+
+    .preview {
+      display: none;
+      margin-top: 10px;
+      font-size: 10px;
+      color: var(--green);
+      overflow-wrap: anywhere;
+    }
+
+    .preview img {
+      max-width: 100%;
+      max-height: 110px;
+      display: block;
+      margin-top: 7px;
+      border-radius: 8px;
+    }
+
+    .emergency-note {
+      margin-top: 20px;
+      padding: 13px 15px;
+      border-radius: 10px;
+      background: #fff8f5;
+      border: 1px solid #f5dfd7;
+      color: #8f3c2e;
+      font-size: 11px;
+      line-height: 1.65;
+    }
+
+    .consent {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin: 20px 0;
+      color: #64757a;
+      font-size: 11px;
+    }
+
+    .consent input { margin-top: 3px; accent-color: var(--green); }
+
+    .submit-btn {
+      width: 100%;
+      padding: 15px;
+      border: 0;
+      border-radius: 11px;
+      background: var(--green);
+      color: white;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .submit-btn:hover { background: var(--green-dark); }
+
+    .submit-btn:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .status {
+      display: none;
+      margin-top: 15px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #eff8f3;
+      color: var(--green-dark);
+      font-size: 12px;
+    }
+
+    .status.error {
+      background: #fff1f0;
+      color: var(--red);
+    }
+
+    .result {
+      display: none;
+      margin-top: 25px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: #fcfefd;
+    }
+
+    .result h3 {
+      color: var(--green-dark);
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+
+    .answer {
+      color: #34474b;
+      font-size: 13px;
+      line-height: 1.85;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .research-list {
+      margin-top: 22px;
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+    }
+
+    .research-list h4 {
+      font-size: 13px;
+      color: var(--green-dark);
+      margin: 0 0 10px;
+    }
+
+    .research-item {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .research-item a {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .result-disclaimer {
+      margin-top: 16px;
+      font-size: 10px;
+      color: #788783;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .step-card {
+      padding: 25px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: white;
+    }
+
+    .step-number {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--green-light);
+      color: var(--green);
+      font-weight: 900;
+      margin-bottom: 22px;
+    }
+
+    .step-card h3 {
+      color: var(--navy);
+      font-size: 17px;
+      letter-spacing: -.3px;
+    }
+
+    .step-card p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .principles-section { background: var(--green-dark); color: white; }
+
+    .principles-section .section-heading h2 { color: white; }
+    .principles-section .section-heading p { color: #c4d6d0; }
+    .principles-section .eyebrow { background: rgba(255,255,255,.12); color: #c4f0dd; }
+
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .principle {
+      padding: 23px;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.055);
+      border-radius: 15px;
+    }
+
+    .principle h3 {
+      font-size: 16px;
+      letter-spacing: -.3px;
+      color: white;
+    }
+
+    .principle p {
+      color: #c4d6d0;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .cta-section { text-align: center; padding: 82px 0; }
+
+    .cta-section h2 {
+      font-size: clamp(30px, 4vw, 43px);
+      color: var(--green-dark);
+      max-width: 650px;
+      margin: 15px auto;
+    }
+
+    .cta-section p {
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 520px;
+      margin: 0 auto 25px;
+    }
+
+    footer {
+      background: #082b27;
+      color: #d5e5dd;
+      padding: 43px 0 25px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 35px;
+      flex-wrap: wrap;
+      padding-bottom: 30px;
+    }
+
+    .footer-brand { color: white; }
+
+    .footer-copy {
+      max-width: 380px;
+      color: #a9c1b7;
+      font-size: 12px;
+      margin-top: 13px;
+      line-height: 1.8;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      color: #c0d3ca;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.14);
+      padding-top: 20px;
+      color: #91aaa0;
+      font-size: 10px;
+      line-height: 1.8;
+    }
+
+    @media(max-width: 850px) {
+      .hero-grid, .checker-layout { grid-template-columns: 1fr; }
+      .hero { padding: 65px 0; }
+      .hero-visual { min-height: 320px; }
+      .checker-intro { position: static; }
+      .steps-grid, .principles-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { gap: 15px; }
+    }
+
+    @media(max-width: 600px) {
+      .container, .nav-inner { width: min(100% - 30px, 1120px); }
+      .navbar { height: 66px; }
+      .brand { font-size: 20px; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .nav-cta { padding: 9px 12px; font-size: 11px; }
+      .hero { padding: 58px 0 48px; }
+      h1 { font-size: 43px; }
+      .hero-copy { font-size: 14px; }
+      .hero-visual { min-height: 310px; }
+      .visual-card { padding: 21px; }
+      .tag-one { right: -3px; }
+      .tag-two { left: -3px; }
+      section { padding: 62px 0; }
+      .checker-intro h2 { font-size: 31px; }
+      .form-card { padding: 20px 16px; }
+      .upload-grid { grid-template-columns: 1fr; }
+      .steps-grid, .principles-grid { grid-template-columns: 1fr; }
+      .trust-items { justify-content: flex-start; }
+      .trust-item { width: calc(50% - 10px); font-size: 10px; }
+      .footer-top { flex-direction: column; }
+    }
+  </style>
 </head>
 
 <body>
-<header>
-<nav>ARTIFACT <span>●</span></nav>
-<h1>When health gets noisy, find the signal.</h1>
-<p>Evidence-led health information to help you understand concerns and find appropriate care. Not a substitute for a qualified health professional.</p>
-</header>
 
-<main>
-<section class="panel">
-<h2>Share a health concern</h2>
-<p class="muted">Describe your health concern using text or a voice note. A picture is optional and can be added for visible symptoms such as rashes, wounds or swelling.</p>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">A</span>
+        Artifact
+      </a>
+      <div class="nav-links">
+        <a href="#how-it-works">How it works</a>
+        <a href="#principles">Our principles</a>
+        <a href="#health-check" class="nav-cta">Try Artifact</a>
+      </div>
+    </div>
+  </nav>
 
-<form id="form">
-<div class="field">
-<label for="photo">1. Picture (optional)</label>
-<input id="photo" type="file" accept="image/*" capture="environment">
-<img id="photoPreview" class="preview" hidden alt="Selected image preview">
-</div>
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow"><span class="eyebrow-dot"></span> Health information, made clearer</span>
+        <h1>When health gets noisy, find the signal.</h1>
+        <p class="hero-copy">
+          Understand your health concerns without getting lost in confusing medical language or unreliable online advice. Artifact helps you make sense of health information with clear explanations and links to medical research.
+        </p>
+        <div class="hero-actions">
+          <a href="#health-check" class="primary-btn">Explore your health concern →</a>
+          <a href="#how-it-works" class="text-link">Discover how it works</a>
+        </div>
+        <p class="hero-note">Clear explanations. Research-aware responses. Better-informed decisions.</p>
+      </div>
 
-<div class="field">
-<label for="description">2. Describe what is happening</label>
-<textarea id="description" placeholder="Describe what you have noticed, when it started, and any other symptoms."></textarea>
-</div>
+      <div class="hero-visual">
+        <div class="floating-tag tag-one">✦ Research-aware information</div>
+        <div class="visual-card">
+          <div class="visual-top">
+            <span class="visual-label">YOUR HEALTH, EXPLAINED</span>
+            <span class="verified">ARTIFACT</span>
+          </div>
+          <div class="visual-question">A clearer understanding starts with the right questions.</div>
+          <p class="visual-answer">Describe what you are experiencing. Get an explanation in everyday language, practical next steps and relevant research where available.</p>
+          <div class="visual-line"></div>
+          <div class="visual-source">
+            <span class="source-icon">↗</span>
+            <span><strong>Evidence matters.</strong><br>Explore relevant medical publications.</span>
+          </div>
+        </div>
+        <div class="floating-tag tag-two">✓ Plain-language health information</div>
+      </div>
+    </div>
+  </header>
 
-<div class="field">
-<label for="audio">3. Voice note (optional if text is provided)</label>
-<input id="audio" type="file" accept="audio/*">
-<p class="muted">Upload an audio recording, or record one below. Microphone recording requires HTTPS and browser permission.</p>
-<div class="actions">
-<button type="button" class="secondary" id="record">Start recording</button>
-<button type="button" class="secondary" id="stop" disabled>Stop recording</button>
-</div>
-<audio id="audioPreview" controls hidden style="width:100%;margin-top:10px"></audio>
-</div>
+  <div class="trust-strip">
+    <div class="container trust-items">
+      <div class="trust-item"><span class="check">✓</span> Everyday language first</div>
+      <div class="trust-item"><span class="check">✓</span> Optional voice and image input</div>
+      <div class="trust-item"><span class="check">✓</span> PubMed research references</div>
+      <div class="trust-item"><span class="check">✓</span> Safety-conscious guidance</div>
+    </div>
+  </div>
 
-<div class="alert">
-For emergencies such as severe difficulty breathing, chest pain, unconsciousness, severe bleeding, or signs of stroke, seek emergency medical care immediately. Do not wait for an online response.
-</div>
+  <section class="checker-section" id="health-check">
+    <div class="container checker-layout">
+      <div class="checker-intro">
+        <span class="eyebrow">START HERE</span>
+        <h2>Let's make sense of what you're experiencing.</h2>
+        <p>
+          Tell Artifact what is bothering you. You can type your concern, record a voice note or combine both. A photo is optional and is useful only when there is something visible to show.
+        </p>
+        <p>
+          For example, a headache can be described in words. You do not need to take a photograph of it.
+        </p>
+        <div class="privacy-note">
+          <strong>🔒 Share only what is necessary</strong>
+          Avoid entering your name, phone number, address or other identifying information. Your submission is processed to generate a response.
+        </div>
+      </div>
 
-<div class="field">
-<label>
-<input id="consent" type="checkbox" required>
-I understand this demo sends my submitted image, text and/or audio to its configured processing services. I will not submit identifying or sensitive patient information.
-</label>
-</div>
+      <div class="form-card">
+        <h3>Tell us about your concern</h3>
+        <p class="form-subtitle">Describe what you feel, when it started and any other details that may help.</p>
 
-<div class="actions">
-<button id="submit" type="submit">Review health information</button>
-<button class="secondary" type="reset">Clear</button>
-</div>
-</form>
+        <form id="form">
+          <label class="field-label" for="description">Describe your symptoms or health concern</label>
+          <p class="field-help">You can use everyday language. You do not need to know the medical terms.</p>
+          <textarea id="description" name="text" maxlength="4000" placeholder="For example: I've had a headache since yesterday evening. It is mostly on the right side of my head..."></textarea>
 
-<div id="status" class="muted" role="status" aria-live="polite"></div>
-<div id="result" class="result" hidden></div>
-</section>
-</main>
+          <div class="form-divider">OR ADD MORE CONTEXT</div>
 
-<footer>
-Artifact is an early demonstration. AI output may be incomplete or incorrect and is not a diagnosis or treatment plan. PubMed records are research publications, not necessarily clinical guidelines. Always consult a qualified healthcare professional.
-</footer>
+          <div class="upload-grid">
+            <div class="upload-box">
+              <div class="upload-icon">▧</div>
+              <strong>Add a photo (optional)</strong>
+              <p>For visible concerns such as a rash, wound or swelling. Not needed for every symptom.</p>
+              <label class="file-btn" for="photo">Choose photo</label>
+              <input id="photo" type="file" accept="image/*">
+              <div id="photoPreview" class="preview"></div>
+            </div>
 
-<script>
-const $=id=>document.getElementById(id);
-let recorder,parts=[],recordedBlob;
+            <div class="upload-box">
+              <div class="upload-icon">♫</div>
+              <strong>Use your voice</strong>
+              <p>Record a voice note or upload an audio recording.</p>
+              <div class="record-controls">
+                <button class="small-btn" type="button" id="record">● Record</button>
+                <button class="small-btn" type="button" id="stop" disabled>Stop</button>
+              </div>
+              <label class="file-btn" for="audio" style="margin-top:9px">Upload audio</label>
+              <input id="audio" type="file" accept="audio/*">
+              <div id="audioPreview" class="preview"></div>
+            </div>
+          </div>
 
-$('photo').addEventListener('change',()=>{
-const f=$('photo').files[0];
-if(!f)return;
-$('photoPreview').src=URL.createObjectURL(f);
-$('photoPreview').hidden=false;
-});
+          <div class="emergency-note">
+            <strong>Need urgent help?</strong> If you are experiencing severe difficulty breathing, chest pain, loss of consciousness, heavy bleeding, signs of stroke or another life-threatening emergency, seek emergency medical care immediately. Do not wait for an online response.
+          </div>
 
-$('record').onclick=async()=>{
-try{
-const stream=await navigator.mediaDevices.getUserMedia({audio:true});
-parts=[];
-recorder=new MediaRecorder(stream);
-recorder.ondataavailable=e=>{
-if(e.data.size)parts.push(e.data);
-};
-recorder.onstop=()=>{
-recordedBlob=new Blob(parts,{type:recorder.mimeType||'audio/webm'});
-$('audioPreview').src=URL.createObjectURL(recordedBlob);
-$('audioPreview').hidden=false;
-stream.getTracks().forEach(t=>t.stop());
-};
-recorder.start();
-$('record').disabled=true;
-$('stop').disabled=false;
-$('status').textContent='Recording…';
-}catch(e){
-$('status').textContent='Microphone unavailable: '+e.message+'. You can upload an audio file instead.';
-}
-};
+          <label class="consent">
+            <input type="checkbox" id="consent" required>
+            <span>I understand that Artifact provides AI-generated health information for educational purposes, not a medical diagnosis or a replacement for professional care.</span>
+          </label>
 
-$('stop').onclick=()=>{
-if(recorder&&recorder.state!=='inactive'){
-recorder.stop();
-$('record').disabled=false;
-$('stop').disabled=true;
-}
-};
+          <button type="submit" class="submit-btn" id="submit">Help me understand my concern →</button>
+          <div id="status" class="status" role="status" aria-live="polite"></div>
 
-$('audio').onchange=()=>{
-const f=$('audio').files[0];
-if(f){
-recordedBlob=null;
-$('audioPreview').src=URL.createObjectURL(f);
-$('audioPreview').hidden=false;
-}
-};
+          <div id="result" class="result" aria-live="polite">
+            <h3>Your Artifact response</h3>
+            <div id="answer" class="answer"></div>
+            <div id="sources" class="research-list"></div>
+            <div id="notice" class="result-disclaimer"></div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
 
-$('form').onsubmit=async e=>{
-e.preventDefault();
+  <section id="how-it-works">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">A SIMPLER APPROACH</span>
+        <h2>From uncertainty to understanding.</h2>
+        <p>Artifact is designed to make health information easier to approach, understand and explore.</p>
+      </div>
 
-const photo=$('photo').files[0];
-const txt=$('description').value.trim();
-const audio=$('audio').files[0]||recordedBlob;
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">01</div>
+          <h3>Describe your concern</h3>
+          <p>Share your symptoms using text or a voice note. Add a photo only when it helps explain something visible.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">02</div>
+          <h3>Understand the information</h3>
+          <p>Receive a plain-language explanation, possible considerations, safety information and useful follow-up questions.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">03</div>
+          <h3>Explore the evidence</h3>
+          <p>Where relevant research is retrieved, explore the linked PubMed publications and discuss your concerns with a qualified healthcare professional.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-if(!txt&&!audio){
-$('status').textContent='Please provide a text description or voice note. A picture is optional.';
-return;
-}
+  <section class="principles-section" id="principles">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">WHAT GUIDES US</span>
+        <h2>Technology should make health information clearer, not more confusing.</h2>
+        <p>Our approach is built around responsible communication, transparency and respect for the role of healthcare professionals.</p>
+      </div>
 
-const fd=new FormData();
-if(photo)fd.append('image',photo);
-if(txt)fd.append('text',txt);
-if(audio)fd.append('audio',audio,'voice-note');
+      <div class="principles-grid">
+        <div class="principle">
+          <h3>Clarity before complexity</h3>
+          <p>Medical language should be explained, not used to intimidate or confuse. Everyday understanding comes first.</p>
+        </div>
+        <div class="principle">
+          <h3>Evidence with context</h3>
+          <p>Research references can support understanding, but a research publication is not automatically a clinical guideline or proof of a diagnosis.</p>
+        </div>
+        <div class="principle">
+          <h3>Safety over certainty</h3>
+          <p>Artifact does not diagnose. It highlights warning signs and encourages appropriate professional care when needed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-$('submit').disabled=true;
-$('status').textContent='Processing submission and retrieving research evidence…';
-$('result').hidden=true;
+  <section class="cta-section">
+    <div class="container">
+      <span class="eyebrow">A BETTER WAY TO BEGIN</span>
+      <h2>Because understanding your health should not feel overwhelming.</h2>
+      <p>Start with what you know. Ask questions. Explore information. Make better-informed decisions with the support of qualified healthcare professionals.</p>
+      <a href="#health-check" class="primary-btn">Try Artifact →</a>
+    </div>
+  </section>
 
-try{
-const r=await fetch('/api/analyze',{method:'POST',body:fd});
-const data=await r.json();
-if(!r.ok)throw new Error(data.error||'Request failed');
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="#" class="brand footer-brand">
+            <span class="brand-mark">A</span>
+            Artifact
+          </a>
+          <p class="footer-copy">Truth in Health. Confidence in Every Decision.<br>Making health information easier to understand.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#how-it-works">How it works</a>
+          <a href="#principles">Our principles</a>
+          <a href="#health-check">Health check</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        Artifact provides AI-generated educational health information. It is not a medical device, diagnostic service or substitute for consultation with a qualified healthcare professional. AI-generated responses may contain errors or omissions. PubMed references are research publications and should be interpreted in context. For urgent or emergency symptoms, seek immediate medical care.
+        <br><br>© 2026 Artifact. All rights reserved.
+      </div>
+    </div>
+  </footer>
 
-$('result').hidden=false;
-$('result').textContent=data.answer||'No response returned.';
+  <script>
+    const form = document.getElementById("form");
+    const photoInput = document.getElementById("photo");
+    const audioInput = document.getElementById("audio");
+    const description = document.getElementById("description");
+    const recordButton = document.getElementById("record");
+    const stopButton = document.getElementById("stop");
+    const submitButton = document.getElementById("submit");
+    const statusBox = document.getElementById("status");
+    const resultBox = document.getElementById("result");
+    const answerBox = document.getElementById("answer");
+    const sourcesBox = document.getElementById("sources");
+    const noticeBox = document.getElementById("notice");
 
-if(data.sources?.length){
-const h=document.createElement('h3');
-h.textContent='Retrieved PubMed research records';
-$('result').append(h);
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let recordedAudio = null;
+    let stream = null;
 
-data.sources.forEach(s=>{
-const a=document.createElement('a');
-a.className='source';
-a.href=s.url;
-a.target='_blank';
-a.rel='noopener';
-a.textContent=s.title+' — '+(s.journal||'PubMed')+' ('+(s.year||'date unavailable')+')';
-$('result').append(a);
-});
-}
+    function showStatus(message, isError = false) {
+      statusBox.textContent = message;
+      statusBox.className = "status" + (isError ? " error" : "");
+      statusBox.style.display = "block";
+    }
 
-if(!data.sources?.length){
-const p=document.createElement('p');
-p.textContent='No PubMed records were retrieved for this search. The response should not be treated as evidence-backed.';
-$('result').append(p);
-}
+    function hideStatus() {
+      statusBox.style.display = "none";
+    }
 
-}catch(err){
-$('status').textContent='Unable to process: '+err.message+'. Confirm that the Cloudflare Worker is deployed and AI is enabled.';
-}finally{
-$('submit').disabled=false;
-}
-};
-</script>
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      })[char]);
+    }
+
+    photoInput.addEventListener("change", () => {
+      const file = photoInput.files[0];
+      const preview = document.getElementById("photoPreview");
+      preview.innerHTML = "";
+      preview.style.display = "none";
+
+      if (!file) return;
+
+      if (!file.type.startsWith("image/")) {
+        showStatus("Please select a valid image file.", true);
+        photoInput.value = "";
+        return;
+      }
+
+      if (file.size > 5 * 1024 * 1024) {
+        showStatus("The photo must be 5 MB or smaller.", true);
+        photoInput.value = "";
+        return;
+      }
+
+      preview.style.display = "block";
+      preview.textContent = "Selected: " + file.name;
+
+      const image = document.createElement("img");
+      image.alt = "Selected photo preview";
+      image.src = URL.createObjectURL(file);
+      preview.appendChild(image);
+      hideStatus();
+    });
+
+    audioInput.addEventListener("change", () => {
+      const file = audioInput.files[0];
+      const preview = document.getElementById("audioPreview");
+      preview.textContent = "";
+      preview.style.display = "none";
+      recordedAudio = null;
+
+      if (!file) return;
+
+      if (!file.type.startsWith("audio/")) {
+        showStatus("Please select a valid audio file.", true);
+        audioInput.value = "";
+        return;
+      }
+
+      if (file.size > 10 * 1024 * 1024) {
+        showStatus("Audio must be 10 MB or smaller.", true);
+        audioInput.value = "";
+        return;
+      }
+
+      preview.textContent = "Selected: " + file.name;
+      preview.style.display = "block";
+      hideStatus();
+    });
+
+    recordButton.addEventListener("click", async () => {
+      try {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
+          showStatus("Voice recording is not supported in this browser. Please upload an audio file or type your concern.", true);
+          return;
+        }
+
+        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioChunks = [];
+
+        let options = {};
+        if (MediaRecorder.isTypeSupported("audio/webm")) {
+          options.mimeType = "audio/webm";
+        }
+
+        mediaRecorder = new MediaRecorder(stream, options);
+
+        mediaRecorder.ondataavailable = event => {
+          if (event.data && event.data.size > 0) {
+            audioChunks.push(event.data);
+          }
+        };
+
+        mediaRecorder.onstop = () => {
+          const mimeType = mediaRecorder.mimeType || "audio/webm";
+          recordedAudio = new Blob(audioChunks, { type: mimeType });
+          audioInput.value = "";
+
+          const preview = document.getElementById("audioPreview");
+          preview.textContent = "Voice recording ready.";
+          preview.style.display = "block";
+
+          if (stream) {
+            stream.getTracks().forEach(track => track.stop());
+            stream = null;
+          }
+        };
+
+        mediaRecorder.start();
+        recordButton.disabled = true;
+        stopButton.disabled = false;
+        recordButton.classList.add("recording");
+        recordButton.textContent = "● Recording...";
+        showStatus("Recording in progress. Tap Stop when you are finished.");
+      } catch (error) {
+        showStatus("Microphone access was not available. Check your browser permission or upload an audio file instead.", true);
+      }
+    });
+
+    stopButton.addEventListener("click", () => {
+      if (mediaRecorder && mediaRecorder.state !== "inactive") {
+        mediaRecorder.stop();
+      }
+
+      recordButton.disabled = false;
+      stopButton.disabled = true;
+      recordButton.classList.remove("recording");
+      recordButton.textContent = "● Record";
+      showStatus("Your recording is ready to submit.");
+    });
+
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      hideStatus();
+
+      const text = description.value.trim();
+      const photo = photoInput.files[0];
+      const uploadedAudio = audioInput.files[0];
+
+      if (!text && !recordedAudio && !uploadedAudio) {
+        showStatus("Please describe your concern using text or a voice note. A photo is optional.", true);
+        return;
+      }
+
+      if (!document.getElementById("consent").checked) {
+        showStatus("Please confirm that you understand the purpose and limitations of Artifact.", true);
+        return;
+      }
+
+      if (photo && photo.size > 5 * 1024 * 1024) {
+        showStatus("The photo must be 5 MB or smaller.", true);
+        return;
+      }
+
+      if (uploadedAudio && uploadedAudio.size > 10 * 1024 * 1024) {
+        showStatus("Audio must be 10 MB or smaller.", true);
+        return;
+      }
+
+      const data = new FormData();
+      data.append("text", text);
+
+      if (photo) {
+        data.append("image", photo);
+      }
+
+      if (recordedAudio) {
+        const extension = recordedAudio.type.includes("ogg") ? "ogg" : "webm";
+        data.append("audio", recordedAudio, "artifact-recording." + extension);
+      } else if (uploadedAudio) {
+        data.append("audio", uploadedAudio);
+      }
+
+      submitButton.disabled = true;
+      submitButton.textContent = "Understanding your concern...";
+      resultBox.style.display = "none";
+      showStatus("Artifact is reviewing your submission. This may take a little while.");
+
+      try {
+        const response = await fetch("/api/analyze", {
+          method: "POST",
+          body: data
+        });
+
+        const payload = await response.json();
+
+        if (!response.ok) {
+          throw new Error(payload.error || "We could not process your submission. Please try again.");
+        }
+
+        answerBox.textContent = payload.answer || "No response was returned. Please try again.";
+        noticeBox.textContent = payload.notice || "This information is educational and is not a medical diagnosis.";
+
+        sourcesBox.innerHTML = "";
+
+        const sources = Array.isArray(payload.sources) ? payload.sources : [];
+
+        if (sources.length > 0) {
+          const heading = document.createElement("h4");
+          heading.textContent = "Research references";
+          sourcesBox.appendChild(heading);
+
+          sources.forEach((source, index) => {
+            const item = document.createElement("div");
+            item.className = "research-item";
+
+            const title = escapeHTML(source.title || "Research publication");
+            const journal = escapeHTML(source.journal || "PubMed");
+            const year = escapeHTML(source.year || "");
+            const url = String(source.url || "");
+
+            const link = document.createElement("a");
+            link.textContent = "[" + (index + 1) + "] " + title;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+
+            if (/^https:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/\d+\/?$/.test(url)) {
+              link.href = url;
+            } else {
+              link.removeAttribute("href");
+              link.textContent += " (link unavailable)";
+            }
+
+            item.appendChild(link);
+
+            const details = document.createElement("div");
+            details.textContent = journal + (year ? " · " + year : "");
+            item.appendChild(details);
+
+            sourcesBox.appendChild(item);
+          });
+        } else {
+          const message = document.createElement("p");
+          message.textContent = "No relevant PubMed publications were retrieved for this submission. This does not mean that no medical evidence exists.";
+          message.style.fontSize = "11px";
+          message.style.color = "#64757a";
+          sourcesBox.appendChild(message);
+        }
+
+        resultBox.style.display = "block";
+        showStatus("Your response is ready. Please review it carefully.");
+        resultBox.scrollIntoView({ behavior: "smooth", block: "start" });
+
+      } catch (error) {
+        showStatus(error.message || "Something went wrong. Please try again.", true);
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "Help me understand my concern →";
+      }
+    });
+  </script>
+
 </body>
 </html>
+
 
