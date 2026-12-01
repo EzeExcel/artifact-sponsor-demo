@@ -1105,8 +1105,35 @@
         </button>
       </div>
     </div>
-  </nav>
+  </nav> 
+  
+<div class="login-overlay" id="loginOverlay" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+  <div class="login-panel">
+    <button type="button" class="login-close" id="closeLogin" aria-label="Close login">×</button>
 
+    <div class="login-brand"><span>A</span> Artifact</div>
+
+    <h2 id="loginTitle">Welcome back.</h2>
+    <p class="login-description">Sign in to continue your Artifact experience.</p>
+
+    <form id="loginForm">
+      <label class="login-field" for="loginEmail">Email address</label>
+      <input class="login-input" id="loginEmail" type="email" placeholder="you@example.com" autocomplete="off">
+
+      <label class="login-field" for="loginPassword">Password</label>
+      <input class="login-input" id="loginPassword" type="password" placeholder="Preview only — don't use a real password" autocomplete="off">
+
+      <button type="submit" class="login-submit">Continue</button>
+    </form>
+
+    <div class="login-message" id="loginMessage" role="status"></div>
+
+    <div class="login-preview-note">
+      Preview mode: Secure account sign-in is not connected. Do not enter a real password. Details entered here are not sent or stored.
+    </div>
+  </div>
+</div>
+  
   <header class="hero">
     <div class="container hero-grid">
       <div>
