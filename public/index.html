@@ -6,35 +6,223 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#073b32">
 <title>Artifact — Truth in Health</title>
-<style>
-:root{--green:#075c49;--navy:#102b35;--ink:#182a2c;--muted:#617276;--line:#dce7e2;--bg:#f5f8f6}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
-header{background:linear-gradient(120deg,#062f2a,#105c49);color:white;padding:28px 20px 48px}
-nav,main{max-width:850px;margin:auto}
-nav{font-weight:750;letter-spacing:.04em}
-nav span{color:#b7e2cf}
-header h1{font-size:clamp(2rem,7vw,3.3rem);line-height:1.08;max-width:650px;margin:32px 0 12px}
-header p{max-width:600px;color:#d9eee6;margin:0}
-main{padding:24px 16px 60px}
-.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;margin:-18px auto 22px;box-shadow:0 10px 35px #173e2b0c}
-.panel h2{margin:0 0 6px;color:var(--navy)}
-.muted{color:var(--muted);font-size:.93rem}
-.field{margin:18px 0}
-label{font-weight:650;display:block;margin-bottom:7px}
-textarea,input[type=file]{width:100%;font:inherit}
-textarea{min-height:105px;border:1px solid #cbd9d2;border-radius:12px;padding:12px}
-input[type=file]{padding:12px;border:1px dashed #aabeb4;border-radius:12px;background:#f9fbfa}
-button{border:0;border-radius:12px;padding:13px 18px;font:inherit;font-weight:700;background:var(--green);color:white;cursor:pointer}
-button.secondary{background:#e8f1ed;color:var(--green)}
-button:disabled{opacity:.5}
-.actions{display:flex;gap:10px;flex-wrap:wrap}
-.preview{max-width:100%;max-height:230px;border-radius:12px;margin-top:10px}
-.result{white-space:pre-wrap;border-top:1px solid var(--line);margin-top:20px;padding-top:18px}
-.source{display:block;padding:12px;border:1px solid var(--line);border-radius:12px;margin:9px 0;color:var(--green);text-decoration:none}
-.alert{background:#fff7e8;border:1px solid #f0d6a8;padding:13px;border-radius:12px;color:#6d4b13;font-size:.9rem}
-footer{max-width:850px;margin:auto;padding:0 16px 36px;color:var(--muted);font-size:.85rem}
-</style>
+<style>:root {
+  --green: #075c49;
+  --deep: #062f2a;
+  --navy: #102b35;
+  --ink: #182a2c;
+  --muted: #71817d;
+  --line: #e2ebe6;
+  --bg: #f4f8f5;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.6 Inter, system-ui, sans-serif;
+}
+
+header {
+  background: linear-gradient(135deg, #062f2a, #075c49 65%, #14745a);
+  color: white;
+  padding: 25px 22px 85px;
+}
+
+nav, main, footer {
+  max-width: 920px;
+  margin: auto;
+}
+
+nav {
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: .13em;
+}
+
+nav span {
+  color: #a8e3c5;
+}
+
+header h1 {
+  font-size: clamp(2.2rem, 7vw, 3.8rem);
+  line-height: 1.08;
+  max-width: 700px;
+  margin: 65px 0 18px;
+  letter-spacing: -.045em;
+}
+
+header p {
+  max-width: 570px;
+  color: #d9eee6;
+  font-size: 1.04rem;
+}
+
+main {
+  padding: 0 17px 65px;
+  margin-top: -43px;
+}
+
+.panel {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: clamp(22px, 5vw, 38px);
+  margin: 0 auto 25px;
+  box-shadow: 0 18px 55px rgba(14, 48, 37, .08);
+}
+
+.panel h2 {
+  color: var(--navy);
+  font-size: 1.65rem;
+  letter-spacing: -.03em;
+  margin: 0 0 8px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: .94rem;
+}
+
+.field {
+  margin: 25px 0;
+}
+
+label {
+  font-weight: 700;
+  display: block;
+  margin-bottom: 9px;
+  color: var(--navy);
+}
+
+textarea, input[type=file] {
+  width: 100%;
+  font: inherit;
+}
+
+textarea {
+  min-height: 135px;
+  border: 1px solid #d5e2db;
+  border-radius: 15px;
+  padding: 15px;
+  background: #fbfdfb;
+  outline: none;
+  resize: vertical;
+}
+
+textarea:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px #075c4915;
+}
+
+input[type=file] {
+  padding: 15px;
+  border: 1px dashed #a9c3b5;
+  border-radius: 15px;
+  background: #f8fbf9;
+}
+
+button {
+  border: 0;
+  border-radius: 13px;
+  padding: 14px 21px;
+  font: inherit;
+  font-weight: 750;
+  background: var(--green);
+  color: white;
+  cursor: pointer;
+  transition: transform .2s, background .2s;
+}
+
+button:hover {
+  background: var(--deep);
+  transform: translateY(-1px);
+}
+
+button.secondary {
+  background: #eaf3ee;
+  color: var(--green);
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.preview {
+  max-width: 100%;
+  max-height: 230px;
+  border-radius: 15px;
+  margin-top: 12px;
+}
+
+.result {
+  white-space: pre-wrap;
+  border-top: 1px solid var(--line);
+  margin-top: 27px;
+  padding-top: 23px;
+  line-height: 1.75;
+}
+
+.source {
+  display: block;
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  margin: 11px 0;
+  color: var(--green);
+  text-decoration: none;
+  background: #fbfdfb;
+}
+
+.source:hover {
+  border-color: var(--green);
+}
+
+.alert {
+  background: #fff8ed;
+  border: 1px solid #f1dfbd;
+  padding: 16px;
+  border-radius: 15px;
+  color: #77551f;
+  font-size: .92rem;
+}
+
+footer {
+  padding: 0 20px 40px;
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 23px 20px 75px;
+  }
+
+  header h1 {
+    margin-top: 48px;
+  }
+
+  .panel {
+    border-radius: 19px;
+  }
+
+  .actions button {
+    flex: 1 1 auto;
+  }
+}
 </head>
 <body>
 <header>
