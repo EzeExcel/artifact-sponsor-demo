@@ -1549,8 +1549,7 @@ function updateAuthUI(session) {
 
   if (session) {
     closeLogin();
-  }
-        }
+  } 
 supabaseClient.auth.onAuthStateChange((_event, session) => {
   updateAuthUI(session);
 });
