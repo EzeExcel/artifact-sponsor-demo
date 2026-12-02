@@ -1759,7 +1759,11 @@ supabaseClient.auth.getSession().then(({ data, error }) => {
       }
 
       const data = new FormData();
-      data.append("text", text);
+      data.append("text", text); 
+      data.append(
+  "language",
+  document.getElementById("voiceLanguage").value
+);
 
       if (photo) {
         data.append("image", photo);
