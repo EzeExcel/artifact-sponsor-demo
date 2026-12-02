@@ -33,7 +33,11 @@ export default {
     const form = await request.formData();
     const image = form.get("image");
     const userText = String(form.get("text")||"").trim().slice(0,4000);
-    const audio = form.get("audio");
+    const audio = form.get("audio"); 
+        const requestedLanguage = String(form.get("language") || "auto");
+    const language = ["auto","en","ha","ig","yo","fr"].includes(requestedLanguage)
+      ? requestedLanguage
+      : "auto";
     const hasImage = image instanceof File && image.size > 0;
     const hasAudio = audio instanceof File && audio.size > 0;
     if (!userText && !hasAudio) return json({error:"Describe your concern using text or a voice note. A photo is optional."},400);
@@ -43,7 +47,10 @@ export default {
     let transcript = "";
     if (hasAudio) {
       const bytes = [...new Uint8Array(await audio.arrayBuffer())];
-      const speech = await env.AI.run(WHISPER_MODEL,{audio:bytes});
+            const speech = await env.AI.run(
+        WHISPER_MODEL,
+        language === "auto" ? {audio:bytes} : {audio:bytes,language}
+      );
       transcript = String(speech.text||"").slice(0,4000);
     }
     const description = [userText, transcript ? "Voice note transcript: "+transcript : ""].filter(Boolean).join("\n");
