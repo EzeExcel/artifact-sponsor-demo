@@ -79,7 +79,7 @@ const queryText = description || visualText;
 const stopWords = new Set(["since","from","with","have","been","that","this","when","what","your","into","about","there","their","then","also","very","just","does","down","after","before","today","morning"]);
 const terms = [...new Set(queryText.toLowerCase().replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(w=>w.length>3&&!stopWords.has(w)))].slice(0,4);
 const query = terms.join(" ");
-const sources = let sources = [];
+let sources = [];
 let pubmedUnavailable = false;
 
 try {
