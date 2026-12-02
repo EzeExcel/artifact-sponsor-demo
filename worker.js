@@ -6,7 +6,28 @@ export default {
  async fetch(request, env) {
   const url = new URL(request.url);
   if (url.pathname === "/api/health") return json({ok:true,service:"Artifact API",evidence:"PubMed E-utilities",aiBinding:!!env.AI});
-  if (url.pathname === "/api/analyze" && request.method === "POST") {
+  if (url.pathname === "/api/analyze" && request.method === "POST") { 
+      const authHeader = request.headers.get("Authorization") || "";
+
+   if (!authHeader.startsWith("Bearer ")) {
+    return json({error:"Authentication required. Please log in."},401);
+   }
+
+   const accessToken = authHeader.slice(7);
+
+   const authResponse = await fetch(
+    "https://tkgppjrhuhhjlteojkvh.supabase.co/auth/v1/user",
+    {
+     headers: {
+      "apikey": "sb_publishable_7Uvvt2kM44yEmt8Q9LMlvA_lEfkmTrJ",
+      "Authorization": `Bearer ${accessToken}`
+     }
+    }
+   );
+
+   if (!authResponse.ok) {
+    return json({error:"Your session is invalid or expired. Please log in again."},401);
+   }
    if (!env.AI) return json({error:"Workers AI binding is not configured."},503);
    try {
     const form = await request.formData();
