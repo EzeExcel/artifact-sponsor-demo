@@ -1,5 +1,5 @@
 const VISION_MODEL = "@cf/meta/llama-3.2-11b-vision-instruct";
-const WHISPER_MODEL = "@cf/openai/whisper";
+const WHISPER_MODEL = "@cf/openai/whisper-large-v3-turbo";
 const TEXT_MODEL = "@cf/google/gemma-4-26b-a4b-it";
 const json = (data, status=200) => new Response(JSON.stringify(data), {status,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store"}});
 export default {
