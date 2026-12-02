@@ -1496,9 +1496,11 @@ openLoginButton.addEventListener("click", () => {
   loginOverlay.classList.add("active");
   loginMessage.style.display = "none";
 });
+function closeLogin() {
+  loginOverlay.classList.remove("active");
+}
 
-function closeLogin() { 
-  document.getElementById("logoutButton").addEventListener("click", async () => {
+document.getElementById("logoutButton").addEventListener("click", async () => {
   const { error } = await supabaseClient.auth.signOut();
 
   if (error) {
