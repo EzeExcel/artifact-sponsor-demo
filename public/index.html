@@ -1456,7 +1456,7 @@
     const openLoginButton = document.getElementById("openLogin");
     const closeLoginButton = document.getElementById("closeLogin");
     const loginOverlay = document.getElementById("loginOverlay");
-    const loginForm = document.getElementById("loginForm");
+    const enterDemoButton = document.getElementById("enterDemo");
     const loginMessage = document.getElementById("loginMessage");
 
     openLoginButton.addEventListener("click", () => {
@@ -1465,11 +1465,10 @@
       closeLoginButton.focus();
     });
 
-    function closeLogin() {
+        function closeLogin() {
       loginOverlay.classList.remove("active");
-      loginForm.reset();
       loginMessage.style.display = "none";
-    }
+        }
 
     closeLoginButton.addEventListener("click", closeLogin);
 
@@ -1484,12 +1483,13 @@
     });
 
     loginForm.addEventListener("submit", event => {
-      event.preventDefault();
-      loginMessage.textContent = "Account access is not enabled in this preview. No information has been sent or stored.";
-      loginMessage.style.display = "block";
-      loginForm.reset();
+          enterDemoButton.addEventListener("click", () => {
+      loginOverlay.classList.remove("active");
+      document.getElementById("health-check").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
     });
-      
     const form = document.getElementById("form");
     const photoInput = document.getElementById("photo");
     const audioInput = document.getElementById("audio");
