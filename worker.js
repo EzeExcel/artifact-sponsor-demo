@@ -46,11 +46,21 @@ export default {
     if (hasAudio && audio.size > 10*1024*1024) return json({error:"Audio must be 10 MB or smaller. You can also type your description."},413);
     let transcript = "";
     if (hasAudio) {
-      const bytes = [...new Uint8Array(await audio.arrayBuffer())];
-            const speech = await env.AI.run(
-        WHISPER_MODEL,
-        language === "auto" ? {audio:bytes} : {audio:bytes,language}
-      );
+      const audioBytes = new Uint8Array(await audio.arrayBuffer());
+let binary = "";
+
+for (let i = 0; i < audioBytes.length; i += 0x8000) {
+  binary += String.fromCharCode(...audioBytes.subarray(i, i + 0x8000));
+}
+
+const audioBase64 = btoa(binary);
+
+const speech = await env.AI.run(
+  WHISPER_MODEL,
+  language === "auto"
+    ? {audio:audioBase64}
+    : {audio:audioBase64,language}
+);
       transcript = String(speech.text||"").slice(0,4000);
     }
     const description = [userText, transcript ? "Voice note transcript: "+transcript : ""].filter(Boolean).join("\n");
