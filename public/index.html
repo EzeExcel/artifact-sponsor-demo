@@ -1311,7 +1311,18 @@
             <div class="upload-box">
               <div class="upload-icon">♫</div>
               <strong>Use your voice</strong>
-              <p>Record a voice note or upload an audio recording.</p>
+              <p>Record a voice note or upload an audio recording.</p> 
+              <label class="field-label" for="voiceLanguage">
+  Select your spoken language
+</label>
+<select id="voiceLanguage" name="voiceLanguage">
+  <option value="auto">Automatic detection</option>
+  <option value="en">English</option>
+  <option value="ha">Hausa</option>
+  <option value="ig">Igbo (experimental)</option>
+  <option value="yo">Yoruba</option>
+  <option value="fr">French</option>
+</select>
               <div class="record-controls">
                 <button class="small-btn" type="button" id="record">● Record</button>
                 <button class="small-btn" type="button" id="stop" disabled>Stop</button>
