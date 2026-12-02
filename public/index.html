@@ -1466,42 +1466,92 @@
     </div>
   </footer> 
       <script>
-    const openLoginButton = document.getElementById("openLogin");
-    const closeLoginButton = document.getElementById("closeLogin");
-    const loginOverlay = document.getElementById("loginOverlay");
-    const enterDemoButton = document.getElementById("enterDemo");
-    const loginMessage = document.getElementById("loginMessage");
+    const SUPABASE_URL = "https://tkgppjrhuhhjlteojkvh.supabase.co";
+const SUPABASE_KEY = "sb_publishable_7Uvvt2kM44yEmt8Q9LMlvA_lEfkmTrJ";
 
-    openLoginButton.addEventListener("click", () => {
-      loginOverlay.classList.add("active");
-      loginMessage.style.display = "none";
-      closeLoginButton.focus();
-    });
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
-        function closeLogin() {
-      loginOverlay.classList.remove("active");
-      loginMessage.style.display = "none";
-        }
+const openLoginButton = document.getElementById("openLogin");
+const closeLoginButton = document.getElementById("closeLogin");
+const loginOverlay = document.getElementById("loginOverlay");
+const loginMessage = document.getElementById("loginMessage");
+const authEmail = document.getElementById("authEmail");
+const authPassword = document.getElementById("authPassword");
 
-    closeLoginButton.addEventListener("click", closeLogin);
+function showAuthMessage(message, error = false) {
+  loginMessage.textContent = message;
+  loginMessage.style.display = "block";
+  loginMessage.style.color = error ? "#b42318" : "#087a50";
+}
 
-    loginOverlay.addEventListener("click", event => {
-      if (event.target === loginOverlay) closeLogin();
-    });
+openLoginButton.addEventListener("click", () => {
+  loginOverlay.classList.add("active");
+  loginMessage.style.display = "none";
+});
 
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape" && loginOverlay.classList.contains("active")) {
-        closeLogin();
-      }
-    });
+function closeLogin() {
+  loginOverlay.classList.remove("active");
+}
 
-        enterDemoButton.addEventListener("click", () => {
-      loginOverlay.classList.remove("active");
-      document.getElementById("health-check").scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-      });
-    });
+closeLoginButton.addEventListener("click", closeLogin);
+
+loginOverlay.addEventListener("click", event => {
+  if (event.target === loginOverlay) closeLogin();
+});
+
+document.getElementById("signUpButton").addEventListener("click", async () => {
+  const email = authEmail.value.trim();
+  const password = authPassword.value;
+
+  if (!email || password.length < 8) {
+    showAuthMessage("Enter a valid email and a password of at least 8 characters.", true);
+    return;
+  }
+
+  showAuthMessage("Creating your account...");
+
+  const { error } = await supabaseClient.auth.signUp({
+    email,
+    password,
+    options: {
+      emailRedirectTo: window.location.origin
+    }
+  });
+
+  if (error) {
+    showAuthMessage(error.message, true);
+    return;
+  }
+
+  showAuthMessage("Account created. Check your email to confirm your address.");
+});
+
+document.getElementById("signInButton").addEventListener("click", async () => {
+  const email = authEmail.value.trim();
+  const password = authPassword.value;
+
+  if (!email || !password) {
+    showAuthMessage("Enter your email and password.", true);
+    return;
+  }
+
+  showAuthMessage("Signing you in...");
+
+  const { error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    showAuthMessage(error.message, true);
+    return;
+  }
+
+  showAuthMessage("Login successful. Your account is authenticated.");
+});
     const form = document.getElementById("form");
     const photoInput = document.getElementById("photo");
     const audioInput = document.getElementById("audio");
