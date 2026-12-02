@@ -1446,7 +1446,25 @@ function showAuthMessage(message, error = false) {
   loginMessage.style.color = error ? "#b42318" : "#087a50";
 }
 
-openLoginButton.addEventListener("click", () => {
+openLoginButton.addEventListener("click", async () => {
+  const { data, error } = await supabaseClient.auth.getSession();
+
+  if (error) {
+    loginOverlay.classList.add("active");
+    showAuthMessage(error.message, true);
+    return;
+  }
+
+  if (data.session) {
+    const { error: signOutError } = await supabaseClient.auth.signOut();
+
+    if (signOutError) {
+      loginOverlay.classList.add("active");
+      showAuthMessage(signOutError.message, true);
+    }
+    return;
+  }
+
   loginOverlay.classList.add("active");
   loginMessage.style.display = "none";
 });
@@ -1508,13 +1526,16 @@ document.getElementById("signInButton").addEventListener("click", async () => {
     return;
   }
 
-  showAuthMessage("Signing you in...");
+  function updateAuthUI(session) {
+  privateWorkspace.hidden = !session;
+  openLoginButton.textContent = session
+    ? "Log out"
+    : "Log in / Create account";
 
-  const { error } = await supabaseClient.auth.signInWithPassword({
-    email,
-    password
-  });
-
+  if (session) {
+    closeLogin();
+  }
+}
   if (error) {
     showAuthMessage(error.message, true);
     return;
