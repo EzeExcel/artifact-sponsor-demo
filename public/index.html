@@ -1553,6 +1553,29 @@ document.getElementById("signInButton").addEventListener("click", async () => {
   }
 
   showAuthMessage("Login successful. Your account is authenticated.");
+}); 
+        const privateWorkspace = document.getElementById("privateWorkspace");
+
+function updateAuthUI(session) {
+  privateWorkspace.hidden = !session;
+
+  if (session) {
+    closeLogin();
+  }
+}
+
+supabaseClient.auth.onAuthStateChange((_event, session) => {
+  updateAuthUI(session);
+});
+
+supabaseClient.auth.getSession().then(({ data, error }) => {
+  if (error) {
+    showAuthMessage("Unable to verify your login session. Please sign in again.", true);
+    updateAuthUI(null);
+    return;
+  }
+
+  updateAuthUI(data.session);
 });
     const form = document.getElementById("form");
     const photoInput = document.getElementById("photo");
