@@ -1794,11 +1794,20 @@ supabaseClient.auth.getSession().then(({ data, error }) => {
       showStatus("Artifact is reviewing your submission. This may take a little while.");
 
       try {
+                const { data: { session }, error: sessionError } =
+          await supabaseClient.auth.getSession();
+
+        if (sessionError || !session?.access_token) {
+          throw new Error("Please log in again to continue.");
+        }
+
         const response = await fetch("/api/analyze", {
           method: "POST",
+          headers: {
+            "Authorization": `Bearer ${session.access_token}`
+          },
           body: data
         });
-
         const payload = await response.json();
 
         if (!response.ok) {
