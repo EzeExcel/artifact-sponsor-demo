@@ -79,7 +79,15 @@ const queryText = description || visualText;
 const stopWords = new Set(["since","from","with","have","been","that","this","when","what","your","into","about","there","their","then","also","very","just","does","down","after","before","today","morning"]);
 const terms = [...new Set(queryText.toLowerCase().replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(w=>w.length>3&&!stopWords.has(w)))].slice(0,4);
 const query = terms.join(" ");
-const sources = await pubmedSearch(query);
+const sources = let sources = [];
+let pubmedUnavailable = false;
+
+try {
+  sources = await pubmedSearch(query);
+} catch (error) {
+  pubmedUnavailable = true;
+  sources = [];
+                           }
 const evidence = sources.map((s,i)=>({n:i+1,title:s.title,journal:s.journal,year:s.year,url:s.url}));
 
 
@@ -119,8 +127,7 @@ Use this response structure:
 
 User description/transcript: ${description}
 Visible image observations: ${visualText || "No image supplied."}
-Retrieved PubMed records: ${JSON.stringify(evidence)}
-
+PubMed research status: ${pubmedUnavailable ? "Temporarily unavailable. Do not invent or cite research records." : JSON.stringify(evidence)}
 Be calm, respectful, reassuring without giving false reassurance, and easy to understand.`;
 
 const generated = await env.AI.run(TEXT_MODEL,{messages:[{role:"user",content:prompt}],max_tokens:900,temperature:0.2,chat_template_kwargs:{enable_thinking:false}});
