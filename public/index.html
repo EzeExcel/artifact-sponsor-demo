@@ -1321,7 +1321,10 @@
         <div class="privacy-note">
           <strong>🔒 Share only what is necessary</strong>
           Avoid entering your name, phone number, address or other identifying information. Your submission is processed to generate a response.
-        </div>
+        </div> 
+        <button type="button" class="small-btn" id="logoutButton" style="margin-top:16px;">
+  Log out →
+        </button>
       </div>
 
       <div class="form-card">
@@ -1494,7 +1497,18 @@ openLoginButton.addEventListener("click", () => {
   loginMessage.style.display = "none";
 });
 
-function closeLogin() {
+function closeLogin() { 
+  document.getElementById("logoutButton").addEventListener("click", async () => {
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    showAuthMessage(error.message, true);
+    return;
+  }
+
+  loginOverlay.classList.add("active");
+  showAuthMessage("You have been logged out successfully.");
+});
   loginOverlay.classList.remove("active");
 }
 
