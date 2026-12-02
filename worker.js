@@ -72,11 +72,22 @@ const query = terms.join(" ");
 const sources = await pubmedSearch(query);
 const evidence = sources.map((s,i)=>({n:i+1,title:s.title,journal:s.journal,year:s.year,url:s.url}));
 
-    
+
+    const languageNames = {
+  en: "English",
+  ha: "Hausa",
+  ig: "Igbo",
+  yo: "Yoruba",
+  fr: "French"
+};
+
+const responseLanguage = language === "auto"
+  ? "the same language used by the user"
+  : languageNames[language];
 const prompt = `You are Artifact, a careful and friendly health information assistant.
 
 IMPORTANT COMMUNICATION RULES:
-1. Always explain the health concern in simple everyday English first, as if speaking to someone with no medical training.
+1. 1. Respond entirely in ${responseLanguage}. Do not switch to English unless English is the selected language.
 2. Introduce medical terms only after the plain-language explanation. Put each medical term in brackets and immediately explain what it means.
 3. Use short sentences, clear headings and practical examples where helpful.
 4. Never use complicated medical language without explaining it.
