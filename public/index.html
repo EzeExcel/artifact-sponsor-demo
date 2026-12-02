@@ -1526,7 +1526,22 @@ document.getElementById("signInButton").addEventListener("click", async () => {
     return;
   }
 
-  function updateAuthUI(session) {
+  const { error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    showAuthMessage(error.message, true);
+    return;
+  }
+
+  showAuthMessage("Login successful. Your account is authenticated.");
+});
+
+const privateWorkspace = document.getElementById("privateWorkspace");
+
+function updateAuthUI(session) {
   privateWorkspace.hidden = !session;
   openLoginButton.textContent = session
     ? "Log out"
@@ -1535,24 +1550,7 @@ document.getElementById("signInButton").addEventListener("click", async () => {
   if (session) {
     closeLogin();
   }
-}
-  if (error) {
-    showAuthMessage(error.message, true);
-    return;
-  }
-
-  showAuthMessage("Login successful. Your account is authenticated.");
-}); 
-        const privateWorkspace = document.getElementById("privateWorkspace");
-
-function updateAuthUI(session) {
-  privateWorkspace.hidden = !session;
-
-  if (session) {
-    closeLogin();
-  }
-}
-
+        }
 supabaseClient.auth.onAuthStateChange((_event, session) => {
   updateAuthUI(session);
 });
