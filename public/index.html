@@ -2442,7 +2442,64 @@
   #privateWorkspace .research-list {
     padding: 15px;
   }
+} 
+    /* ARTIFACT STRUCTURED HEALTH REPORT */
+#privateWorkspace .health-report-section {
+  padding: 20px 22px;
+  margin-bottom: 14px;
+  border: 1px solid #e6eee8;
+  border-radius: 14px;
+  background: #ffffff;
 }
+
+#privateWorkspace .health-report-section h4 {
+  margin: 0 0 12px;
+  color: #176b45;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+#privateWorkspace .health-report-content {
+  color: #405248;
+  font-size: 13px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+#privateWorkspace .health-report-content p {
+  margin: 0 0 10px;
+}
+
+#privateWorkspace .health-report-content p:last-child {
+  margin-bottom: 0;
+}
+
+#privateWorkspace .health-report-content ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+#privateWorkspace .health-report-content li {
+  margin-bottom: 7px;
+}
+
+#privateWorkspace .health-report-section.urgent-guidance {
+  border-color: #efd8c9;
+  background: #fffaf6;
+}
+
+#privateWorkspace .health-report-section.urgent-guidance h4 {
+  color: #a34d27;
+}
+
+@media (max-width: 560px) {
+  #privateWorkspace .health-report-section {
+    padding: 17px;
+    margin-bottom: 11px;
+  }
+}
+/* END ARTIFACT STRUCTURED HEALTH REPORT */
 /* END ARTIFACT HEALTH REPORT PRESENTATION */
     
   </style>
@@ -3090,7 +3147,84 @@ supabaseClient.auth.getSession().then(({ data, error }) => {
         '"': "&quot;",
         "'": "&#039;"
       })[char]);
-    }
+    } 
+            function renderHealthReport(rawAnswer) {
+      answerBox.innerHTML = "";
+
+      const lines = String(rawAnswer || "").split(/\r?\n/);
+      const sections = [];
+      let current = null;
+
+      lines.forEach(line => {
+        const heading = line.match(/^##\s+(.+)$/);
+
+        if (heading) {
+          current = { title: heading[1].trim(), content: [] };
+          sections.push(current);
+        } else if (current) {
+          current.content.push(line);
+        }
+      });
+
+      if (!sections.length) {
+        answerBox.textContent = rawAnswer || "No response was returned. Please try again.";
+        return;
+      }
+
+      sections.forEach((section, index) => {
+        const panel = document.createElement("section");
+        panel.className = "health-report-section";
+
+        if (index === 3) {
+          panel.classList.add("urgent-guidance");
+        }
+
+        const heading = document.createElement("h4");
+        heading.textContent = section.title;
+        panel.appendChild(heading);
+
+        const body = document.createElement("div");
+        body.className = "health-report-content";
+
+        let paragraph = [];
+        let list = null;
+
+        function flushParagraph() {
+          if (!paragraph.length) return;
+          const p = document.createElement("p");
+          p.textContent = paragraph.join(" ");
+          body.appendChild(p);
+          paragraph = [];
+        }
+
+        section.content.forEach(line => {
+          const trimmed = line.trim();
+          const bullet = trimmed.match(/^[-*•]\s+(.+)/);
+
+          if (bullet) {
+            flushParagraph();
+            if (!list) {
+              list = document.createElement("ul");
+              body.appendChild(list);
+            }
+            const item = document.createElement("li");
+            item.textContent = bullet[1];
+            list.appendChild(item);
+          } else {
+            list = null;
+            if (!trimmed) {
+              flushParagraph();
+            } else {
+              paragraph.push(trimmed);
+            }
+          }
+        });
+
+        flushParagraph();
+        panel.appendChild(body);
+        answerBox.appendChild(panel);
+      });
+            }
 
     photoInput.addEventListener("change", () => {
       const file = photoInput.files[0];
@@ -3281,7 +3415,7 @@ supabaseClient.auth.getSession().then(({ data, error }) => {
           throw new Error(payload.error || "We could not process your submission. Please try again.");
         }
 
-        answerBox.textContent = payload.answer || "No response was returned. Please try again.";
+        renderHealthReport(payload.answer || "No response was returned. Please try again.");
         noticeBox.textContent = payload.notice || "This information is educational and is not a medical diagnosis.";
 
         sourcesBox.innerHTML = "";
