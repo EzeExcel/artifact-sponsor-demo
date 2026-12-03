@@ -3262,9 +3262,13 @@ supabaseClient.auth.getSession().then(({ data, error }) => {
     const panel = document.createElement("section");
     panel.className = "health-report-section";
 
-    if (index === 3) {
-      panel.classList.add("urgent-guidance");
-    }
+    if (index === 0) {
+  panel.classList.add("overview-summary");
+}
+
+if (index === 4) {
+  panel.classList.add("urgent-guidance");
+}
 
     const heading = document.createElement("h4");
     addFormattedText(heading, section.title);
