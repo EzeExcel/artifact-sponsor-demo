@@ -3147,7 +3147,131 @@ heroExplore.addEventListener("click", async () => {
   });
 });
 
-        
+
+        const findFacilitiesButton = document.getElementById("findFacilitiesButton");
+const useGPSButton = document.getElementById("useGPSButton");
+const facilityStatus = document.getElementById("facilityStatus");
+const facilityResults = document.getElementById("facilityResults");
+
+async function loadNearbyFacilities(coords = null) {
+  facilityStatus.textContent = "Searching for nearby healthcare facilities...";
+  facilityResults.replaceChildren();
+  findFacilitiesButton.disabled = true;
+  useGPSButton.disabled = true;
+
+  try {
+    let endpoint = "/api/facilities";
+
+    if (coords) {
+      endpoint += `?lat=${encodeURIComponent(coords.latitude)}&lon=${encodeURIComponent(coords.longitude)}`;
+    }
+
+    const response = await fetch(endpoint);
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Facility search failed.");
+    }
+
+    facilityStatus.textContent =
+      `${data.count} mapped facilities found within ${data.radiusKm} km. Location method: ${data.location.method.toUpperCase()}.`;
+
+    if (!data.facilities.length) {
+      facilityResults.textContent =
+        "No mapped facilities were found nearby. Try using GPS or another location.";
+      return;
+    }
+
+    data.facilities.forEach(facility => {
+      const card = document.createElement("article");
+      card.style.cssText =
+        "padding:18px;margin:12px 0;border:1px solid #dce9e0;border-radius:14px;background:#fff;";
+
+      const name = document.createElement("h3");
+      name.textContent = facility.name;
+      name.style.margin = "0 0 8px";
+
+      const level = document.createElement("p");
+      const labels = {
+        primary: "Primary care",
+        secondary: "Hospital",
+        tertiary: "Tertiary facility",
+        unclassified: "Facility type unclassified"
+      };
+      level.textContent = labels[facility.level] || labels.unclassified;
+
+      const distance = document.createElement("p");
+      distance.textContent = `${facility.distanceKm} km away`;
+
+      card.append(name, level, distance);
+
+      if (facility.address) {
+        const address = document.createElement("p");
+        address.textContent = facility.address;
+        card.appendChild(address);
+      }
+
+      if (facility.phone) {
+        const phone = document.createElement("p");
+        phone.textContent = `Phone: ${facility.phone}`;
+        card.appendChild(phone);
+      }
+
+      const directions = document.createElement("a");
+      directions.href =
+        `https://www.google.com/maps/dir/?api=1&destination=${facility.latitude},${facility.longitude}`;
+      directions.target = "_blank";
+      directions.rel = "noopener noreferrer";
+      directions.textContent = "Get directions →";
+      card.appendChild(directions);
+
+      const notice = document.createElement("p");
+      notice.textContent = "Mapped record; operating status and services are not independently verified.";
+      notice.style.cssText = "font-size:12px;color:#718078;margin-top:12px;";
+      card.appendChild(notice);
+
+      facilityResults.appendChild(card);
+    });
+
+  } catch (error) {
+    facilityStatus.textContent = error.message;
+  } finally {
+    findFacilitiesButton.disabled = false;
+    useGPSButton.disabled = false;
+  }
+}
+
+findFacilitiesButton.addEventListener("click", () => {
+  loadNearbyFacilities();
+});
+
+useGPSButton.addEventListener("click", () => {
+  if (!navigator.geolocation) {
+    facilityStatus.textContent =
+      "Your browser does not support GPS location.";
+    return;
+  }
+
+  facilityStatus.textContent = "Requesting your device location...";
+
+  navigator.geolocation.getCurrentPosition(
+    position => {
+      loadNearbyFacilities({
+        latitude: position.coords.latitude,
+        longitude: position.coords.longitude
+      });
+    },
+    error => {
+      facilityStatus.textContent =
+        "Location access was unavailable. Please allow location permission or use approximate location.";
+    },
+    {
+      enableHighAccuracy: true,
+      timeout: 15000,
+      maximumAge: 60000
+    }
+  );
+});
 const workspaceNavLinks = document.querySelectorAll(
   ".workspace-nav-link"
 );
