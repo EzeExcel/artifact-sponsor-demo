@@ -2403,6 +2403,69 @@ heroExplore.addEventListener("click", async () => {
     block: "start"
   });
 });
+
+        
+const workspaceNavLinks = document.querySelectorAll(
+  ".workspace-nav-link"
+);
+
+const workspaceSections = [
+  "workspace-overview",
+  "health-check",
+  "how-it-works",
+  "principles"
+];
+
+const workspaceObserver = new IntersectionObserver(
+  entries => {
+    const visibleSections = entries
+      .filter(entry => entry.isIntersecting)
+      .sort(
+        (a, b) =>
+          b.intersectionRatio - a.intersectionRatio
+      );
+
+    if (!visibleSections.length) return;
+
+    const activeId = visibleSections[0].target.id;
+
+    workspaceNavLinks.forEach(link => {
+      link.classList.toggle(
+        "active",
+        link.getAttribute("href") === `#${activeId}`
+      );
+    });
+  },
+  {
+    rootMargin: "-15% 0px -60% 0px",
+    threshold: [0, 0.2, 0.5, 1]
+  }
+);
+
+workspaceSections.forEach(id => {
+  const section = document.getElementById(id);
+
+  if (section) {
+    workspaceObserver.observe(section);
+  }
+});
+
+workspaceNavLinks.forEach(link => {
+  link.addEventListener("click", event => {
+    const target = document.querySelector(
+      link.getAttribute("href")
+    );
+
+    if (!target) return;
+
+    event.preventDefault();
+
+    target.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  });
+});
         
 supabaseClient.auth.onAuthStateChange((_event, session) => {
   updateAuthUI(session);
