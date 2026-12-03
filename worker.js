@@ -145,7 +145,7 @@ Visible image observations: ${visualText || "No image supplied."}
 PubMed research status: ${pubmedUnavailable ? "Temporarily unavailable. Do not invent or cite research records." : JSON.stringify(evidence)}
 Be calm, respectful, reassuring without giving false reassurance, and easy to understand.`;
 
-const generated = await env.AI.run(TEXT_MODEL,{messages:[{role:"user",content:prompt}],max_tokens:900,temperature:0.2,chat_template_kwargs:{enable_thinking:false}});
+max_tokens:1100
 const answer = generated?.choices?.[0]?.message?.content || generated?.response || "";
 return json({answer:String(answer).trim() || "I could not generate a response. Please try again or consult a qualified clinician.",sources,notice:"AI-generated information is not a diagnosis. PubMed records are research publications, not necessarily clinical guidelines."});
 
