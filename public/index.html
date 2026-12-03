@@ -2329,6 +2329,121 @@
   }
 }
 /* END ARTIFACT WORKSPACE OVERVIEW */
+
+    
+/* ARTIFACT — HEALTH REPORT PRESENTATION */
+#privateWorkspace .result {
+  padding: 28px;
+  border: 1px solid #e1ebe3;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 12px 35px rgba(20, 65, 43, .055);
+}
+
+#privateWorkspace .result-heading {
+  padding-bottom: 20px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid #e9efea;
+}
+
+#privateWorkspace .result-eyebrow {
+  display: block;
+  margin-bottom: 9px;
+  color: #16835a;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+#privateWorkspace .result-heading h3 {
+  margin: 0;
+  color: #173e2c;
+  font-size: 25px;
+  letter-spacing: -.6px;
+}
+
+#privateWorkspace .result-heading p {
+  margin: 8px 0 0;
+  color: #75847b;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+#privateWorkspace .answer {
+  color: #35483d;
+  font-size: 14px;
+  line-height: 1.95;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#privateWorkspace .research-list {
+  margin-top: 28px;
+  padding: 20px;
+  border: 1px solid #e5eee7;
+  border-radius: 14px;
+  background: #f8fbf8;
+}
+
+#privateWorkspace .research-list h4 {
+  margin-bottom: 13px;
+  color: #17583a;
+  font-size: 13px;
+  letter-spacing: .1px;
+}
+
+#privateWorkspace .research-item {
+  padding: 13px 0;
+  border-bottom: 1px solid #e6eee7;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+#privateWorkspace .research-item:last-child {
+  border-bottom: 0;
+}
+
+#privateWorkspace .research-item a {
+  color: #087a50;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+#privateWorkspace .research-item a:hover {
+  text-decoration: underline;
+}
+
+#privateWorkspace .result-disclaimer {
+  margin-top: 20px;
+  padding: 13px 15px;
+  border-left: 3px solid #8cae91;
+  border-radius: 5px;
+  background: #f1f6f1;
+  color: #52695a;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+  #privateWorkspace .result {
+    padding: 19px 16px;
+    border-radius: 16px;
+  }
+
+  #privateWorkspace .result-heading h3 {
+    font-size: 22px;
+  }
+
+  #privateWorkspace .answer {
+    font-size: 13px;
+    line-height: 1.85;
+  }
+
+  #privateWorkspace .research-list {
+    padding: 15px;
+  }
+}
+/* END ARTIFACT HEALTH REPORT PRESENTATION */
     
   </style>
 </head>
@@ -2608,7 +2723,11 @@
           <div id="status" class="status" role="status" aria-live="polite"></div>
 
           <div id="result" class="result" aria-live="polite">
-            <h3>Your Artifact response</h3>
+            <div class="result-heading">
+  <span class="result-eyebrow">ARTIFACT HEALTH REPORT</span>
+  <h3>Your health insight</h3>
+  <p>A clearer look at your concern, the available evidence and possible next steps.</p>
+            </div>
             <div id="answer" class="answer"></div>
             <div id="sources" class="research-list"></div>
             <div id="notice" class="result-disclaimer"></div>
