@@ -3178,7 +3178,7 @@ const useGPSButton = document.getElementById("useGPSButton");
 const facilityStatus = document.getElementById("facilityStatus");
 const facilityResults = document.getElementById("facilityResults");
 
-async function loadNearbyFacilities(coords = null) {
+async function loadNearbyFacilities(coords = null, manualQuery = "") {
   facilityStatus.textContent = "Searching for nearby healthcare facilities...";
   facilityResults.replaceChildren();
   findFacilitiesButton.disabled = true;
@@ -3187,9 +3187,11 @@ async function loadNearbyFacilities(coords = null) {
   try {
     let endpoint = "/api/facilities";
 
-    if (coords) {
-      endpoint += `?lat=${encodeURIComponent(coords.latitude)}&lon=${encodeURIComponent(coords.longitude)}`;
-    }
+if (manualQuery) {
+  endpoint += `?q=${encodeURIComponent(manualQuery)}`;
+} else if (coords) {
+  endpoint += `?lat=${encodeURIComponent(coords.latitude)}&lon=${encodeURIComponent(coords.longitude)}`;
+}
 
     const response = await fetch(endpoint);
     const data = await response.json();
@@ -3270,6 +3272,24 @@ findFacilitiesButton.addEventListener("click", () => {
   loadNearbyFacilities();
 });
 
+        const manualLocationButton = document.getElementById("manualLocationButton");
+const manualFacilityLocation = document.getElementById("manualFacilityLocation");
+
+manualLocationButton.addEventListener("click", () => {
+  const location = manualFacilityLocation.value.trim();
+
+  if (!location) {
+    facilityStatus.textContent = "Please enter a town, city or address.";
+    manualFacilityLocation.focus();
+    return;
+  }
+
+  manualLocationButton.disabled = true;
+
+  loadNearbyFacilities(null, location).finally(() => {
+    manualLocationButton.disabled = false;
+  });
+});
 useGPSButton.addEventListener("click", () => {
   if (!navigator.geolocation) {
     facilityStatus.textContent =
