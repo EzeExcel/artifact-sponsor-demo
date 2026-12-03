@@ -2903,7 +2903,7 @@
     type="button"
     class="small-btn"
     id="manualLocationButton" 
-    onclick="if(document.getElementById('manualFacilityLocation').value.trim()){loadNearbyFacilities(null,document.getElementById('manualFacilityLocation').value.trim())}else{document.getElementById('facilityStatus').textContent='Please enter a town, city or address.'}"
+    onclick="document.getElementById('facilityStatus').style.display='block';document.getElementById('facilityStatus').textContent='Button is responding. Starting search...';loadNearbyFacilities(null,document.getElementById('manualFacilityLocation').value.trim())"
     style="margin-top:10px;"
   >
     Search this location →
