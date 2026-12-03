@@ -1193,7 +1193,225 @@
     padding: 8px 11px;
     font-size: 11px;
   }
+} 
+    
+/* ARTIFACT CINEMATIC HERO */
+.hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 590px;
+  display: flex;
+  align-items: center;
+  padding: 90px 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 75% 45%, rgba(34, 119, 82, .32), transparent 42%),
+    radial-gradient(ellipse at 15% 90%, rgba(12, 77, 55, .5), transparent 45%),
+    linear-gradient(120deg, #061c15 0%, #0b3023 52%, #071711 100%);
+  animation: none;
 }
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(115deg, transparent 35%, rgba(210,255,230,.035) 50%, transparent 65%);
+  background-size: 220% 100%;
+  animation: heroLightSweep 12s ease-in-out infinite;
+}
+
+.hero-glass {
+  position: relative;
+  width: min(1120px, calc(100% - 40px));
+  min-height: 390px;
+  margin: auto;
+  padding: clamp(35px, 7vw, 82px);
+  display: flex;
+  align-items: center;
+  border: 1px solid rgba(220,255,235,.15);
+  border-radius: 28px;
+  background: rgba(255,255,255,.045);
+  backdrop-filter: blur(13px);
+  -webkit-backdrop-filter: blur(13px);
+  box-shadow: 0 30px 90px rgba(0,0,0,.2);
+  overflow: hidden;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+  animation: heroContentReveal 1.2s cubic-bezier(.2,.7,.2,1) both;
+}
+
+.hero-headline {
+  color: #f4fff8;
+  font-size: clamp(43px, 6.5vw, 76px);
+  line-height: 1.08;
+  letter-spacing: -2.8px;
+  margin: 30px 0 22px;
+}
+
+.headline-line {
+  display: block;
+  opacity: 0;
+  animation: headlineReveal 1s ease forwards;
+}
+
+.headline-line:first-child {
+  animation-delay: .25s;
+}
+
+.headline-emphasis {
+  color: #b9e6ca;
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-style: italic;
+  animation-delay: .75s;
+}
+
+.hero .hero-copy {
+  max-width: 510px;
+  color: rgba(239,255,245,.76);
+  font-size: 16px;
+  line-height: 1.85;
+  animation: headlineReveal 1s ease .95s forwards;
+  opacity: 0;
+}
+
+.hero-actions {
+  margin-top: 30px;
+  animation: headlineReveal 1s ease 1.2s forwards;
+  opacity: 0;
+}
+
+.hero .hero-note {
+  color: rgba(224,247,232,.65);
+  margin-top: 0;
+}
+
+.hero-launch {
+  border-radius: 30px;
+  padding: 15px 25px;
+  background: #b9e6ca;
+  color: #082719;
+  transition: transform .3s ease, background .3s ease;
+}
+
+.hero-launch:hover {
+  background: #d7f4e1;
+  transform: translateY(-3px);
+}
+
+.hero-atmosphere {
+  position: absolute;
+  width: 390px;
+  height: 390px;
+  right: -20px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.signal-orbit {
+  position: absolute;
+  inset: 12%;
+  border: 1px solid rgba(183,238,202,.16);
+  border-radius: 50%;
+  animation: signalDrift 18s linear infinite;
+}
+
+.orbit-two {
+  inset: 28%;
+  border-color: rgba(183,238,202,.23);
+  animation-direction: reverse;
+  animation-duration: 24s;
+}
+
+.signal-glint {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  top: 20%;
+  left: 24%;
+  border-radius: 50%;
+  background: #d4f8df;
+  box-shadow: 0 0 24px 8px rgba(176,244,198,.28);
+  animation: glintPulse 4s ease-in-out infinite;
+}
+
+@keyframes heroContentReveal {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes headlineReveal {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes heroLightSweep {
+  0%, 100% { background-position: 100% 0; }
+  50% { background-position: 0 0; }
+}
+
+@keyframes signalDrift {
+  from { transform: rotate(0deg) scale(1); }
+  to { transform: rotate(360deg) scale(1.04); }
+}
+
+@keyframes glintPulse {
+  0%, 100% { opacity: .45; transform: scale(.8); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+
+@media (max-width: 650px) {
+  .hero {
+    min-height: 560px;
+    padding: 55px 0;
+  }
+
+  .hero-glass {
+    min-height: 440px;
+    padding: 34px 25px;
+    border-radius: 22px;
+  }
+
+  .hero-headline {
+    font-size: clamp(40px, 11vw, 57px);
+    letter-spacing: -1.8px;
+  }
+
+  .hero-atmosphere {
+    width: 260px;
+    height: 260px;
+    right: -110px;
+    top: 15%;
+    opacity: .55;
+  }
+
+  .hero-actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero::before,
+  .hero-content,
+  .headline-line,
+  .hero .hero-copy,
+  .hero-actions,
+  .signal-orbit,
+  .signal-glint {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+                         }
+    
   </style>
 </head>
 
