@@ -9,30 +9,80 @@ export default {
   if (url.pathname === "/api/facilities" && request.method === "GET") {
   try {
     const params = url.searchParams;
-    const gpsLat = Number(params.get("lat"));
-    const gpsLon = Number(params.get("lon"));
-    const hasGPS = params.has("lat") && params.has("lon")
-      && Number.isFinite(gpsLat) && Number.isFinite(gpsLon);
+const manualQuery = (params.get("q") || "").trim();
 
-    const cf = request.cf || {};
-    const lat = hasGPS ? gpsLat : Number(cf.latitude);
-    const lon = hasGPS ? gpsLon : Number(cf.longitude);
+const gpsLat = Number(params.get("lat"));
+const gpsLon = Number(params.get("lon"));
 
-    if (!hasGPS && cf.country !== "NG") {
-      return json({
-        error: "Automatic Nigerian location detection is unavailable. Please allow location access."
-      }, 400);
-    }
+let hasGPS = params.has("lat") && params.has("lon")
+  && Number.isFinite(gpsLat) && Number.isFinite(gpsLon);
 
-    if (
-      !Number.isFinite(lat) ||
-      !Number.isFinite(lon) ||
-      lat < 4 || lat > 14.5 ||
-      lon < 2 || lon > 15.5
-    ) {
-      return json({
-        error: "We could not establish a valid location in Nigeria. Please use GPS location."
-      }, 400);
+let lat;
+let lon;
+let locationMethod = "ip";
+
+if (manualQuery) {
+  if (manualQuery.length < 2 || manualQuery.length > 120) {
+    return json({ error: "Please enter a valid location." }, 400);
+  }
+
+  const geoUrl = new URL("https://nominatim.openstreetmap.org/search");
+  geoUrl.searchParams.set("q", manualQuery);
+  geoUrl.searchParams.set("country", "Nigeria");
+  geoUrl.searchParams.set("countrycodes", "ng");
+  geoUrl.searchParams.set("format", "jsonv2");
+  geoUrl.searchParams.set("limit", "1");
+
+  const geoResponse = await fetch(geoUrl.toString(), {
+    headers: {
+      "User-Agent": "ArtifactHealth/1.0 (healthcare facility finder)"
+    },
+    signal: AbortSignal.timeout(12000)
+  });
+
+  if (!geoResponse.ok) {
+    throw new Error("Location search is temporarily unavailable.");
+  }
+
+  const geoResults = await geoResponse.json();
+
+  if (!geoResults.length) {
+    return json({
+      error: "We could not find that location in Nigeria. Try a town, city or nearby landmark."
+    }, 404);
+  }
+
+  lat = Number(geoResults[0].lat);
+  lon = Number(geoResults[0].lon);
+  locationMethod = "manual";
+
+} else if (hasGPS) {
+  lat = gpsLat;
+  lon = gpsLon;
+  locationMethod = "gps";
+
+} else {
+  const cf = request.cf || {};
+  lat = Number(cf.latitude);
+  lon = Number(cf.longitude);
+
+  if (cf.country !== "NG") {
+    return json({
+      error: "Automatic Nigerian location detection is unavailable. Please use GPS or enter your location manually."
+    }, 400);
+  }
+}
+
+if (
+  !Number.isFinite(lat) ||
+  !Number.isFinite(lon) ||
+  lat < 4 || lat > 14.5 ||
+  lon < 2 || lon > 15.5
+) {
+  return json({
+    error: "We could not establish a valid location in Nigeria. Please check your location."
+  }, 400);
+}
     }
 
     const radius = 15000;
