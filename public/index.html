@@ -3149,82 +3149,106 @@ supabaseClient.auth.getSession().then(({ data, error }) => {
       })[char]);
     } 
             function renderHealthReport(rawAnswer) {
-      answerBox.innerHTML = ""; 
-        const cleanText = value => String(value || "").replace(/\*+/g, "").trim();
+  answerBox.innerHTML = "";
 
-      const lines = String(rawAnswer || "").split(/\r?\n/);
-      const sections = [];
-      let current = null;
+  function addFormattedText(target, value) {
+    const text = String(value || "");
+    const pattern = /\*\*([^*]+)\*\*|\*([^*]+)\*/g;
+    let lastIndex = 0;
+    let match;
 
-      lines.forEach(line => {
-        const heading = line.match(/^##\s+(.+)$/);
+    while ((match = pattern.exec(text)) !== null) {
+      const plain = text.slice(lastIndex, match.index).replace(/\*/g, "");
+      if (plain) target.appendChild(document.createTextNode(plain));
 
-        if (heading) {
-          current = { title: heading[1].trim(), content: [] };
-          sections.push(current);
-        } else if (current) {
-          current.content.push(line);
-        }
-      });
+      const formatted = document.createElement(match[1] ? "strong" : "em");
+      formatted.textContent = match[1] || match[2];
+      target.appendChild(formatted);
 
-      if (!sections.length) {
-        answerBox.textContent = cleanText(rawAnswer) || "No response was returned. Please try again.";
-        return;
-      }
+      lastIndex = pattern.lastIndex;
+    }
 
-      sections.forEach((section, index) => {
-        const panel = document.createElement("section");
-        panel.className = "health-report-section";
+    const remaining = text.slice(lastIndex).replace(/\*/g, "");
+    if (remaining) target.appendChild(document.createTextNode(remaining));
+  }
 
-        if (index === 3) {
-          panel.classList.add("urgent-guidance");
-        }
+  const lines = String(rawAnswer || "").split(/\r?\n/);
+  const sections = [];
+  let current = null;
 
-        const heading = document.createElement("h4");
-        heading.textContent = cleanText(section.title);
-        panel.appendChild(heading);
+  lines.forEach(line => {
+    const heading = line.match(/^##\s+(.+)$/);
 
-        const body = document.createElement("div");
-        body.className = "health-report-content";
+    if (heading) {
+      current = { title: heading[1].trim(), content: [] };
+      sections.push(current);
+    } else if (current) {
+      current.content.push(line);
+    }
+  });
 
-        let paragraph = [];
-        let list = null;
+  if (!sections.length) {
+    answerBox.textContent = String(rawAnswer || "")
+      .replace(/\*+/g, "") || "No response was returned. Please try again.";
+    return;
+  }
 
-        function flushParagraph() {
-          if (!paragraph.length) return;
-          const p = document.createElement("p");
-          p.textContent = cleanText(paragraph.join(" "));
-          body.appendChild(p);
-          paragraph = [];
-        }
+  sections.forEach((section, index) => {
+    const panel = document.createElement("section");
+    panel.className = "health-report-section";
 
-        section.content.forEach(line => {
-          const trimmed = line.trim();
-          const bullet = trimmed.match(/^[-*•]\s+(.+)/);
+    if (index === 3) {
+      panel.classList.add("urgent-guidance");
+    }
 
-          if (bullet) {
-            flushParagraph();
-            if (!list) {
-              list = document.createElement("ul");
-              body.appendChild(list);
-            }
-            const item = document.createElement("li");
-            item.textContent = cleanText(bullet[1]);
-            list.appendChild(item);
-          } else {
-            list = null;
-            if (!trimmed) {
-              flushParagraph();
-            } else {
-              paragraph.push(trimmed);
-            }
-          }
-        });
+    const heading = document.createElement("h4");
+    addFormattedText(heading, section.title);
+    panel.appendChild(heading);
 
+    const body = document.createElement("div");
+    body.className = "health-report-content";
+
+    let paragraph = [];
+    let list = null;
+
+    function flushParagraph() {
+      if (!paragraph.length) return;
+      const p = document.createElement("p");
+      addFormattedText(p, paragraph.join(" "));
+      body.appendChild(p);
+      paragraph = [];
+    }
+
+    section.content.forEach(line => {
+      const trimmed = line.trim();
+      const bullet = trimmed.match(/^[-*•]\s+(.+)/);
+
+      if (bullet) {
         flushParagraph();
-        panel.appendChild(body);
-        answerBox.appendChild(panel);
-      });
+
+        if (!list) {
+          list = document.createElement("ul");
+          body.appendChild(list);
+        }
+
+        const item = document.createElement("li");
+        addFormattedText(item, bullet[1]);
+        list.appendChild(item);
+      } else {
+        list = null;
+
+        if (!trimmed) {
+          flushParagraph();
+        } else {
+          paragraph.push(trimmed);
+        }
+      }
+    });
+
+    flushParagraph();
+    panel.appendChild(body);
+    answerBox.appendChild(panel);
+  });
             }
 
     photoInput.addEventListener("change", () => {
