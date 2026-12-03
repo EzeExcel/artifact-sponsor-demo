@@ -6,6 +6,167 @@ export default {
  async fetch(request, env) {
   const url = new URL(request.url);
   if (url.pathname === "/api/health") return json({ok:true,service:"Artifact API",evidence:"PubMed E-utilities",aiBinding:!!env.AI});
+  if (url.pathname === "/api/facilities" && request.method === "GET") {
+  try {
+    const params = url.searchParams;
+    const gpsLat = Number(params.get("lat"));
+    const gpsLon = Number(params.get("lon"));
+    const hasGPS = params.has("lat") && params.has("lon")
+      && Number.isFinite(gpsLat) && Number.isFinite(gpsLon);
+
+    const cf = request.cf || {};
+    const lat = hasGPS ? gpsLat : Number(cf.latitude);
+    const lon = hasGPS ? gpsLon : Number(cf.longitude);
+
+    if (!hasGPS && cf.country !== "NG") {
+      return json({
+        error: "Automatic Nigerian location detection is unavailable. Please allow location access."
+      }, 400);
+    }
+
+    if (
+      !Number.isFinite(lat) ||
+      !Number.isFinite(lon) ||
+      lat < 4 || lat > 14.5 ||
+      lon < 2 || lon > 15.5
+    ) {
+      return json({
+        error: "We could not establish a valid location in Nigeria. Please use GPS location."
+      }, 400);
+    }
+
+    const radius = 15000;
+
+    const overpassQuery = `
+      [out:json][timeout:20];
+      (
+        nwr(around:${radius},${lat},${lon})["amenity"~"^(hospital|clinic|doctors)$"];
+        nwr(around:${radius},${lat},${lon})["healthcare"~"^(hospital|clinic|centre|health_centre|health_post|doctor)$"];
+      );
+      out center tags;
+    `;
+
+    const response = await fetch(
+      "https://ovp.dresel.systems/api-af/interpreter",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          "User-Agent": "ArtifactHealth/1.0"
+        },
+        body: "data=" + encodeURIComponent(overpassQuery),
+        signal: AbortSignal.timeout(25000)
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("Facility search service is temporarily unavailable.");
+    }
+
+    const data = await response.json();
+
+    function distanceKm(a, b, c, d) {
+      const rad = value => value * Math.PI / 180;
+      const x = rad(c - a);
+      const y = rad(d - b);
+      const h =
+        Math.sin(x / 2) ** 2 +
+        Math.cos(rad(a)) * Math.cos(rad(c)) *
+        Math.sin(y / 2) ** 2;
+
+      return 6371 * 2 * Math.atan2(
+        Math.sqrt(h),
+        Math.sqrt(1 - h)
+      );
+    }
+
+    function classify(tags) {
+      const name = String(tags.name || "").toLowerCase();
+
+      if (
+        /teaching hospital|federal medical centre|federal medical center|university hospital|national hospital/.test(name)
+      ) {
+        return "tertiary";
+      }
+
+      if (
+        tags.amenity === "hospital" ||
+        tags.healthcare === "hospital"
+      ) {
+        return "secondary";
+      }
+
+      if (
+        ["clinic", "centre", "health_centre", "health_post", "doctor"].includes(tags.healthcare) ||
+        ["clinic", "doctors"].includes(tags.amenity)
+      ) {
+        return "primary";
+      }
+
+      return "unclassified";
+    }
+
+    const facilities = (data.elements || [])
+      .map(element => {
+        const tags = element.tags || {};
+        const point = element.center || element;
+
+        if (
+          !tags.name ||
+          !Number.isFinite(point.lat) ||
+          !Number.isFinite(point.lon)
+        ) {
+          return null;
+        }
+
+        const distance = distanceKm(
+          lat, lon, point.lat, point.lon
+        );
+
+        return {
+          id: element.type + "/" + element.id,
+          name: tags.name,
+          level: classify(tags),
+          distanceKm: Number(distance.toFixed(2)),
+          latitude: point.lat,
+          longitude: point.lon,
+          address: [
+            tags["addr:street"],
+            tags["addr:city"] || tags["addr:suburb"],
+            tags["addr:state"]
+          ].filter(Boolean).join(", "),
+          phone: tags.phone || tags["contact:phone"] || null,
+          website: tags.website || tags["contact:website"] || null,
+          mapUrl: `https://www.openstreetmap.org/${element.type}/${element.id}`,
+          verification: "Mapped facility. Current operating status and services have not been independently verified."
+        };
+      })
+      .filter(Boolean)
+      .sort((a, b) => a.distanceKm - b.distanceKm)
+      .slice(0, 50);
+
+    return json({
+      success: true,
+      location: {
+        latitude: lat,
+        longitude: lon,
+        method: hasGPS ? "gps" : "ip",
+        city: cf.city || null,
+        state: cf.region || null
+      },
+      radiusKm: radius / 1000,
+      count: facilities.length,
+      source: "OpenStreetMap contributors",
+      facilities
+    });
+
+  } catch (error) {
+    return json({
+      error: "Nearby facility search failed: " +
+        String(error.message || error).slice(0, 200)
+    }, 502);
+  }
+  }
   if (url.pathname === "/api/analyze" && request.method === "POST") { 
       const authHeader = request.headers.get("Authorization") || "";
 
