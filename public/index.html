@@ -1812,7 +1812,36 @@ function updateAuthUI(session) {
   if (session) {
     closeLogin();
   } 
-}
+} 
+        
+const heroExplore = document.getElementById("heroExplore");
+
+heroExplore.addEventListener("click", async () => {
+  const { data, error } = await supabaseClient.auth.getSession();
+
+  if (error) {
+    loginOverlay.classList.add("active");
+    showAuthMessage(
+      "Unable to verify your session. Please sign in.",
+      true
+    );
+    return;
+  }
+
+  if (!data.session) {
+    loginOverlay.classList.add("active");
+    loginMessage.style.display = "none";
+    return;
+  }
+
+  updateAuthUI(data.session);
+
+  document.getElementById("health-check").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+});
+        
 supabaseClient.auth.onAuthStateChange((_event, session) => {
   updateAuthUI(session);
 });
