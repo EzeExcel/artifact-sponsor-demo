@@ -432,6 +432,28 @@
       margin-bottom: 24px;
     }
 
+    .response-language-field {
+  margin: 20px 0 24px;
+}
+
+.language-select {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid #dce7e1;
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--navy);
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.language-select:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(23, 107, 69, 0.09);
+}
     .field-label {
       display: block;
       font-size: 13px;
@@ -2728,7 +2750,22 @@
         <form id="form">
           <label class="field-label" for="description">Describe your symptoms or health concern</label>
           <p class="field-help">You can use everyday language. You do not need to know the medical terms.</p>
-          <textarea id="description" name="text" maxlength="4000" placeholder="For example: I've had a headache since yesterday evening. It is mostly on the right side of my head..."></textarea>
+          <div class="response-language-field">
+  <label class="field-label" for="responseLanguage">
+    Response language
+  </label>
+  <p class="field-help">
+    Choose the language Artifact should use for your health report.
+  </p>
+  <select id="responseLanguage" name="responseLanguage" class="language-select">
+    <option value="en" selected>English</option>
+    <option value="ha">Hausa</option>
+    <option value="ig">Igbo</option>
+    <option value="yo">Yoruba</option>
+    <option value="fr">French</option>
+    <option value="auto">Automatically detect my language</option>
+  </select>
+          </div>
 
           <div class="form-divider">OR ADD MORE CONTEXT</div>
 
@@ -3399,8 +3436,13 @@ supabaseClient.auth.getSession().then(({ data, error }) => {
       const data = new FormData();
       data.append("text", text); 
       data.append(
-  "language",
+  "speechLanguage",
   document.getElementById("voiceLanguage").value
+);
+
+data.append(
+  "responseLanguage",
+  document.getElementById("responseLanguage").value
 );
 
       if (photo) {
