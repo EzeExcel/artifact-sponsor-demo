@@ -21,6 +21,7 @@ let lat;
 let lon;
 let locationMethod = "ip";
 
+   const cf = request.cf || {};
 if (manualQuery) {
   if (manualQuery.length < 2 || manualQuery.length > 120) {
     return json({ error: "Please enter a valid location." }, 400);
@@ -200,7 +201,7 @@ if (
       location: {
         latitude: lat,
         longitude: lon,
-        method: hasGPS ? "gps" : "ip",
+      method: locationMethod,
         city: cf.city || null,
         state: cf.region || null
       },
