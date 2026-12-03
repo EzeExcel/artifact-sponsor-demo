@@ -148,13 +148,38 @@ PubMed research status: ${pubmedUnavailable ? "Temporarily unavailable. Do not i
 Be calm, respectful, reassuring without giving false reassurance, and easy to understand.
 `;
 
+
 const generated = await env.AI.run(TEXT_MODEL, {
-  messages: [{ role: "user", content: prompt }],
-  max_tokens: 1100
+  messages: [
+    {
+      role: "system",
+      content: "You are Artifact, a careful health-information assistant. Follow the user's language and safety instructions. Never diagnose or invent medical facts."
+    },
+    { role: "user", content: prompt }
+  ],
+  max_completion_tokens: 1400,
+  chat_template_kwargs: { enable_thinking: false },
+  temperature: 0.2
 });
 
-const answer = generated?.choices?.[0]?.message?.content || generated?.response || "";
-return json({answer:String(answer).trim() || "I could not generate a response. Please try again or consult a qualified clinician.",sources,notice:"AI-generated information is not a diagnosis. PubMed records are research publications, not necessarily clinical guidelines."});
+const messageContent = generated?.choices?.[0]?.message?.content;
+const answerCandidate =
+  typeof messageContent === "string"
+    ? messageContent
+    : Array.isArray(messageContent)
+      ? messageContent.map(part => typeof part === "string" ? part : part?.text || "").join("\n")
+      : generated?.response || generated?.output_text || "";
+
+const answer = String(answerCandidate).trim();
+if (!answer) {
+  throw new Error("The AI model returned an empty response. Please try again.");
+}
+
+return json({
+  answer,
+  sources,
+  notice: "AI-generated information is not a diagnosis. PubMed records are research publications, not necessarily clinical guidelines."
+});
 
    } catch(e) { return json({error:"Processing failed: "+String(e.message||e).slice(0,300)},502); }
   }
