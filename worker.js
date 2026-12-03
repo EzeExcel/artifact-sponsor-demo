@@ -118,16 +118,19 @@ IMPORTANT COMMUNICATION RULES:
 11. PubMed records are research publications, not automatically official clinical guidelines. Cite only relevant records using [1], [2], etc. If records are irrelevant, say so.
 
 Use this response structure:
-- Format every section title as a Markdown level-two heading (## Heading).
-- Keep the section titles in the user's selected response language.
-- What this may mean (plain language first)
-- Medical terms explained (only where useful)
-- What you can do next
-- When to seek urgent medical care
-- Questions that would help clarify the concern
-- Relevant research (only if genuinely relevant)
+- Use Markdown level-two headings (##) for section titles.
+- Write every heading and every section entirely in ${responseLanguage}.
+- Translate the section titles naturally. Do not copy the English examples if another language is selected.
+- Cover these topics where relevant:
+  1. What the concern may mean, explained in plain language.
+  2. Medical terms explained, only where useful.
+  3. Safe next steps.
+  4. When urgent medical care is needed.
+  5. Questions that would help clarify the concern.
+  6. Relevant research, only when genuinely relevant.
 - Keep each section's content directly below its heading.
 - Use short paragraphs and bullet points where helpful.
+- Do not translate the user's original description into a different language unless necessary for understanding.
 
 User description/transcript: ${description}
 Visible image observations: ${visualText || "No image supplied."}
