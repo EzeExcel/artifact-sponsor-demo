@@ -34,10 +34,17 @@ export default {
     const image = form.get("image");
     const userText = String(form.get("text")||"").trim().slice(0,4000);
     const audio = form.get("audio"); 
-        const requestedLanguage = String(form.get("language") || "auto");
-    const language = ["auto","en","ha","ig","yo","fr"].includes(requestedLanguage)
-      ? requestedLanguage
-      : "auto";
+        const requestedSpeechLanguage = String(
+  form.get("speechLanguage") || form.get("language") || "auto"
+);
+const speechLanguage = ["auto","en","ha","ig","yo","fr"].includes(requestedSpeechLanguage)
+  ? requestedSpeechLanguage
+  : "auto";
+
+const requestedResponseLanguage = String(form.get("responseLanguage") || "en");
+const responseLanguageCode = ["auto","en","ha","ig","yo","fr"].includes(requestedResponseLanguage)
+  ? requestedResponseLanguage
+  : "en";
     const hasImage = image instanceof File && image.size > 0;
     const hasAudio = audio instanceof File && audio.size > 0;
     if (!userText && !hasAudio) return json({error:"Describe your concern using text or a voice note. A photo is optional."},400);
@@ -57,9 +64,9 @@ const audioBase64 = btoa(binary);
 
 const speech = await env.AI.run(
   WHISPER_MODEL,
-  language === "auto"
+  speechLanguage === "auto"
     ? {audio:audioBase64}
-    : {audio:audioBase64,language}
+    : {audio:audioBase64,language:speechLanguage}
 );
       transcript = String(speech.text||"").slice(0,4000);
     }
@@ -99,10 +106,9 @@ const evidence = sources.map((s,i)=>({n:i+1,title:s.title,journal:s.journal,year
   fr: "French"
 };
 
-const responseLanguage = language === "auto"
+const responseLanguage = responseLanguageCode === "auto"
   ? "the same language used by the user"
-  : languageNames[language];
-const prompt = `You are Artifact, a careful and friendly health information assistant.
+  : languageNames[responseLanguageCode];
 
 IMPORTANT COMMUNICATION RULES:
 1. Respond entirely in ${responseLanguage}. Do not switch to English unless English is the selected language.
