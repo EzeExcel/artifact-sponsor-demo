@@ -2103,7 +2103,51 @@
     margin: 0;
   }
 }
-/* END AUTHENTICATED WORKSPACE MOBILE WIDTH FIX */
+/* END AUTHENTICATED WORKSPACE MOBILE WIDTH FIX */ 
+    /* ARTIFACT — ROOMIER AUTHENTICATED MOBILE LAYOUT */
+@media (max-width: 600px) {
+  #privateWorkspace .workspace-main .container {
+    width: calc(100% - 24px);
+    max-width: none;
+  }
+
+  #privateWorkspace .workspace-topbar {
+    padding: 30px 18px;
+    gap: 16px;
+  }
+
+  #privateWorkspace .workspace-main > section {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  #privateWorkspace .workspace-main .checker-layout {
+    width: 100%;
+    gap: 25px;
+  }
+
+  #privateWorkspace .workspace-main .form-card {
+    width: 100%;
+    max-width: none;
+    padding: 20px 17px;
+  }
+
+  #privateWorkspace .workspace-main .section-heading {
+    max-width: 100%;
+  }
+
+  #privateWorkspace .workspace-main .step-card,
+  #privateWorkspace .workspace-main .principle {
+    width: 100%;
+    min-width: 0;
+  }
+
+  #privateWorkspace .workspace-main .cta-section h2,
+  #privateWorkspace .workspace-main .cta-section p {
+    max-width: 100%;
+  }
+}
+/* END ROOMIER AUTHENTICATED MOBILE LAYOUT */
   </style>
 </head>
 
