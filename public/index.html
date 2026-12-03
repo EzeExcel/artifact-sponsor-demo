@@ -1914,6 +1914,146 @@
   }
 }
 
+    
+/* ARTIFACT MOBILE WORKSPACE REFINEMENT */
+
+@media (max-width: 560px) {
+  .workspace-sidebar {
+    padding: 15px 17px 12px;
+    gap: 0;
+  }
+
+  .workspace-brand {
+    font-size: 19px;
+    gap: 9px;
+  }
+
+  .workspace-brand .brand-mark {
+    width: 34px;
+    height: 34px;
+  }
+
+  .workspace-nav {
+    margin-top: 15px;
+    margin-left: -2px;
+    margin-right: -2px;
+    gap: 6px;
+    padding: 2px 2px 7px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .workspace-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .workspace-nav-link {
+    padding: 9px 11px;
+    border: 1px solid #e9f0eb;
+    border-radius: 9px;
+    background: #fff;
+    white-space: nowrap;
+    font-size: 11px;
+  }
+
+  .workspace-nav-link.active {
+    border-color: #d5eadd;
+    background: #eaf5ee;
+  }
+
+  .workspace-topbar {
+    padding: 27px 20px 25px;
+    gap: 15px;
+  }
+
+  .workspace-kicker {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  .workspace-topbar h1 {
+    max-width: 330px;
+    font-size: 28px;
+    line-height: 1.17;
+    letter-spacing: -1px;
+  }
+
+  .workspace-topbar p {
+    max-width: 300px;
+    font-size: 13px;
+  }
+
+  .workspace-status {
+    padding: 9px 12px;
+    font-size: 10px;
+  }
+
+  .workspace-main .container {
+    width: calc(100% - 36px);
+  }
+
+  .workspace-main .checker-section {
+    padding-top: 29px;
+    padding-bottom: 42px;
+  }
+
+  .workspace-main .checker-layout {
+    gap: 22px;
+  }
+
+  .workspace-main .checker-intro h2 {
+    font-size: 25px;
+    line-height: 1.25;
+  }
+
+  .workspace-main .form-card {
+    width: 100%;
+    padding: 19px 16px;
+    border-radius: 16px;
+  }
+
+  .workspace-main #how-it-works,
+  .workspace-main #principles,
+  .workspace-main .cta-section {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  .workspace-main .steps-grid {
+    gap: 13px;
+  }
+
+  .workspace-main .step-card {
+    padding: 19px;
+  }
+}
+
+@media (max-width: 380px) {
+  .workspace-sidebar {
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+
+  .workspace-topbar h1 {
+    font-size: 25px;
+  }
+
+  .workspace-nav-link {
+    padding: 8px 9px;
+    font-size: 10px;
+  }
+
+  .workspace-main .container {
+    width: calc(100% - 28px);
+  }
+
+  .workspace-main .form-card {
+    padding: 16px 13px;
+  }
+}
+
+/* END ARTIFACT MOBILE WORKSPACE REFINEMENT */
+    
 @media (prefers-reduced-motion: reduce) {
   .workspace-nav-link {
     transition: none;
