@@ -63,7 +63,6 @@ if (manualQuery) {
   locationMethod = "gps";
 
 } else {
-  const cf = request.cf || {};
   lat = Number(cf.latitude);
   lon = Number(cf.longitude);
 
@@ -83,8 +82,7 @@ if (
   return json({
     error: "We could not establish a valid location in Nigeria. Please check your location."
   }, 400);
-}
-    }
+} 
 
     const radius = 15000;
 
