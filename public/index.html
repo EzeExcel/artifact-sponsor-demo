@@ -3149,7 +3149,8 @@ supabaseClient.auth.getSession().then(({ data, error }) => {
       })[char]);
     } 
             function renderHealthReport(rawAnswer) {
-      answerBox.innerHTML = "";
+      answerBox.innerHTML = ""; 
+        const cleanText = value => String(value || "").replace(/\*+/g, "").trim();
 
       const lines = String(rawAnswer || "").split(/\r?\n/);
       const sections = [];
@@ -3167,7 +3168,7 @@ supabaseClient.auth.getSession().then(({ data, error }) => {
       });
 
       if (!sections.length) {
-        answerBox.textContent = rawAnswer || "No response was returned. Please try again.";
+        answerBox.textContent = cleanText(rawAnswer) || "No response was returned. Please try again.";
         return;
       }
 
@@ -3180,7 +3181,7 @@ supabaseClient.auth.getSession().then(({ data, error }) => {
         }
 
         const heading = document.createElement("h4");
-        heading.textContent = section.title;
+        heading.textContent = cleanText(section.title);
         panel.appendChild(heading);
 
         const body = document.createElement("div");
@@ -3192,7 +3193,7 @@ supabaseClient.auth.getSession().then(({ data, error }) => {
         function flushParagraph() {
           if (!paragraph.length) return;
           const p = document.createElement("p");
-          p.textContent = paragraph.join(" ");
+          p.textContent = cleanText(paragraph.join(" "));
           body.appendChild(p);
           paragraph = [];
         }
@@ -3208,7 +3209,7 @@ supabaseClient.auth.getSession().then(({ data, error }) => {
               body.appendChild(list);
             }
             const item = document.createElement("li");
-            item.textContent = bullet[1];
+            item.textContent = cleanText(bullet[1]);
             list.appendChild(item);
           } else {
             list = null;
