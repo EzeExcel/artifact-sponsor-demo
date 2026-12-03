@@ -27,35 +27,41 @@ if (manualQuery) {
     return json({ error: "Please enter a valid location." }, 400);
   }
 
-  const geoUrl = new URL("https://nominatim.openstreetmap.org/search");
-  geoUrl.searchParams.set("q", manualQuery);
-  geoUrl.searchParams.set("country", "Nigeria");
-  geoUrl.searchParams.set("countrycodes", "ng");
-  geoUrl.searchParams.set("format", "jsonv2");
-  geoUrl.searchParams.set("limit", "1");
+  const geoUrl = new URL("https://geocoding-api.open-meteo.com/v1/search");
+geoUrl.searchParams.set("name", manualQuery);
+geoUrl.searchParams.set("countryCode", "NG");
+geoUrl.searchParams.set("count", "5");
+geoUrl.searchParams.set("language", "en");
 
-  const geoResponse = await fetch(geoUrl.toString(), {
-    headers: {
-      "User-Agent": "ArtifactHealth/1.0 (healthcare facility finder)"
-    },
-    signal: AbortSignal.timeout(12000)
-  });
+const geoResponse = await fetch(geoUrl.toString(), {
+  headers: {
+    "Accept": "application/json"
+  },
+  signal: AbortSignal.timeout(12000)
+});
 
-  if (!geoResponse.ok) {
-    throw new Error("Location search is temporarily unavailable.");
-  }
+if (!geoResponse.ok) {
+  throw new Error("Location search is temporarily unavailable.");
+}
 
-  const geoResults = await geoResponse.json();
+const geoData = await geoResponse.json();
+const geoResults = Array.isArray(geoData.results)
+  ? geoData.results
+  : [];
 
-  if (!geoResults.length) {
-    return json({
-      error: "We could not find that location in Nigeria. Try a town, city or nearby landmark."
-    }, 404);
-  }
+const matchedLocation = geoResults.find(
+  place => String(place.country_code || "").toUpperCase() === "NG"
+);
 
-  lat = Number(geoResults[0].lat);
-  lon = Number(geoResults[0].lon);
-  locationMethod = "manual";
+if (!matchedLocation) {
+  return json({
+    error: "We could not find that location in Nigeria. Try adding its state."
+  }, 404);
+}
+
+lat = Number(matchedLocation.latitude);
+lon = Number(matchedLocation.longitude);
+locationMethod = "manual";
 
 } else if (hasGPS) {
   lat = gpsLat;
