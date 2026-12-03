@@ -126,8 +126,10 @@ IMPORTANT COMMUNICATION RULES:
 Use this response structure:
 - Use Markdown level-two headings (##) for section titles.
 - Write every heading and every section entirely in ${responseLanguage}.
-- Translate the section titles naturally. Do not copy the English examples if another language is selected.
-- Cover these topics where relevant:
+- Translate all section titles naturally into the selected language.
+- Begin with a short overview section (2–3 sentences) giving the main takeaway. Give it a natural equivalent of "At a glance" in the selected language.
+- Keep the overview factual, calm and easy to understand. Do not introduce conclusions that are not supported by the information provided.
+- Follow the overview with these topics where relevant:
   1. What the concern may mean, explained in plain language.
   2. Medical terms explained, only where useful.
   3. Safe next steps.
