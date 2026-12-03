@@ -2902,7 +2902,8 @@
   <button
     type="button"
     class="small-btn"
-    id="manualLocationButton"
+    id="manualLocationButton" 
+    onclick="if(document.getElementById('manualFacilityLocation').value.trim()){loadNearbyFacilities(null,document.getElementById('manualFacilityLocation').value.trim())}else{document.getElementById('facilityStatus').textContent='Please enter a town, city or address.'}"
     style="margin-top:10px;"
   >
     Search this location →
@@ -3272,24 +3273,6 @@ findFacilitiesButton.addEventListener("click", () => {
   loadNearbyFacilities();
 });
 
-        const manualLocationButton = document.getElementById("manualLocationButton");
-const manualFacilityLocation = document.getElementById("manualFacilityLocation");
-
-manualLocationButton.addEventListener("click", () => {
-  const location = manualFacilityLocation.value.trim();
-
-  if (!location) {
-    facilityStatus.textContent = "Please enter a town, city or address.";
-    manualFacilityLocation.focus();
-    return;
-  }
-
-  manualLocationButton.disabled = true;
-
-  loadNearbyFacilities(null, location).finally(() => {
-    manualLocationButton.disabled = false;
-  });
-});
 useGPSButton.addEventListener("click", () => {
   if (!navigator.geolocation) {
     facilityStatus.textContent =
