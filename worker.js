@@ -110,6 +110,8 @@ const responseLanguage = responseLanguageCode === "auto"
   ? "the same language used by the user"
   : languageNames[responseLanguageCode];
 
+
+const prompt = `
 IMPORTANT COMMUNICATION RULES:
 1. Respond entirely in ${responseLanguage}. Do not switch to English unless English is the selected language.
 2. Introduce medical terms only after the plain-language explanation. Put each medical term in brackets and immediately explain what it means.
@@ -143,9 +145,14 @@ Use this response structure:
 User description/transcript: ${description}
 Visible image observations: ${visualText || "No image supplied."}
 PubMed research status: ${pubmedUnavailable ? "Temporarily unavailable. Do not invent or cite research records." : JSON.stringify(evidence)}
-Be calm, respectful, reassuring without giving false reassurance, and easy to understand.`;
+Be calm, respectful, reassuring without giving false reassurance, and easy to understand.
+`;
 
-max_tokens:1100
+const generated = await env.AI.run(TEXT_MODEL, {
+  messages: [{ role: "user", content: prompt }],
+  max_tokens: 1100
+});
+
 const answer = generated?.choices?.[0]?.message?.content || generated?.response || "";
 return json({answer:String(answer).trim() || "I could not generate a response. Please try again or consult a qualified clinician.",sources,notice:"AI-generated information is not a diagnosis. PubMed records are research publications, not necessarily clinical guidelines."});
 
